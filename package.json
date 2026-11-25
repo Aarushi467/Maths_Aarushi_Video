@@ -1,0 +1,28 @@
+{
+  "name": "matrix-film",
+  "version": "1.0.0",
+  "description": "PROJECT MATRIX: The Art of Mathematical Structure - Educational Animation Film",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "build": "tsc --noEmit",
+    "render": "remotion render src/index.ts ProjectMatrix renders/ProjectMatrix.mp4",
+    "render:proto": "remotion render src/index.ts Scene04Prototype renders/Scene04_Prototype.mp4",
+    "test:math": "node --loader ts-node/esm src/mathematics/verification.ts"
+  },
+  "dependencies": {
+    "@remotion/google-fonts": "^4.0.260",
+    "@remotion/transitions": "^4.0.260",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.260"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.260",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  },
+  "browserslist": [
+    "chrome >= 100"
+  ]
+}

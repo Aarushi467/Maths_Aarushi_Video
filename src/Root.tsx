@@ -1,0 +1,30 @@
+import React from 'react';
+import { Composition } from 'remotion';
+import { Scene04_MatrixMultiplication } from './scenes/Scene04_MatrixMultiplication';
+import { ProjectMatrix } from './ProjectMatrix';
+
+export const Root: React.FC = () => {
+  return (
+    <>
+      {/* Complete Master Film: Project Matrix (9000 frames = 300s = 5m 00s @ 30fps) */}
+      <Composition
+        id="ProjectMatrix"
+        component={ProjectMatrix}
+        durationInFrames={9000}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      {/* Visual Prototype: Scene 04 Matrix Multiplication (3150 frames = 105s @ 30fps) */}
+      <Composition
+        id="Scene04Prototype"
+        component={Scene04_MatrixMultiplication}
+        durationInFrames={3150}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+    </>
+  );
+};

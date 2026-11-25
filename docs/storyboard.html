@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Matrix - Storyboard</title>
+  <style>
+    @page { size: A4 landscape; margin: 15mm; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #F4F0E8;
+      color: #151515;
+      margin: 0;
+      padding: 20px;
+    }
+    .header {
+      border-bottom: 4px solid #151515;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    h1 {
+      font-size: 38px;
+      font-weight: 900;
+      margin: 0 0 5px 0;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: #D92332;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .meta {
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: bold;
+      color: #A5A49C;
+      text-align: right;
+    }
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .scene-card {
+      background: #F4F0E8;
+      border: 3px solid #151515;
+      padding: 16px;
+      box-shadow: 5px 5px 0px #151515;
+      page-break-inside: avoid;
+    }
+    .scene-card.highlight {
+      border-color: #D92332;
+      box-shadow: 5px 5px 0px #D92332;
+    }
+    .badge {
+      display: inline-block;
+      background: #151515;
+      color: #F4F0E8;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      margin-bottom: 8px;
+    }
+    .badge.red {
+      background: #D92332;
+    }
+    .scene-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .scene-timing {
+      font-family: monospace;
+      font-size: 12px;
+      color: #A5A49C;
+      margin-bottom: 10px;
+    }
+    .scene-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #151515;
+    }
+    .scene-math {
+      font-family: monospace;
+      font-size: 12px;
+      background: #E5E2D9;
+      padding: 6px 10px;
+      margin-top: 10px;
+      border-left: 3px solid #151515;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="subtitle">Linear Algebra & Calculus (M3) // 5-Minute Explainer Film</div>
+      <h1>PROJECT MATRIX : STORYBOARD</h1>
+      <div style="font-weight: 600; font-size: 14px; color: #151515;">THE ART OF MATHEMATICAL STRUCTURE</div>
+    </div>
+    <div class="meta">
+      <div>OUTPUT: 1920 × 1080 @ 30 FPS</div>
+      <div>DURATION: 9000 FRAMES (5:00)</div>
+      <div>PALETTE: RADICAL RED (#F4F0E8, #151515, #D92332, #A5A49C)</div>
+    </div>
+  </div>
+
+  <div class="scene-grid">
+    <!-- Scene 01 -->
+    <div class="scene-card">
+      <span class="badge red">SCENE 01 // 06</span>
+      <div class="scene-title">THE HOOK</div>
+      <div class="scene-timing">0:00 – 0:30 (Frames 0 – 900)</div>
+      <div class="scene-desc">
+        Oversized numbers enter the Swiss grid. Numbers assemble into a 2×2 matrix clamped by mechanical ink-black brackets. Hero title typography reveal.
+      </div>
+      <div class="scene-math">WHAT HAPPENS WHEN NUMBERS START WORKING TOGETHER?</div>
+    </div>
+
+    <!-- Scene 02 -->
+    <div class="scene-card">
+      <span class="badge">SCENE 02 // 06</span>
+      <div class="scene-title">MEET THE MATRIX</div>
+      <div class="scene-timing">0:30 – 1:10 (Frames 900 – 2100)</div>
+      <div class="scene-desc">
+        Definition of a matrix. Visual breakdown of horizontal rows vs vertical columns. Dimensionality m × n explained. Entry coordinates a_ij highlighted.
+      </div>
+      <div class="scene-math">A = [1 2; 3 4] (2×2), B = [2 0; 1 2] (2×2)</div>
+    </div>
+
+    <!-- Scene 03 -->
+    <div class="scene-card">
+      <span class="badge">SCENE 03 // 06</span>
+      <div class="scene-title">BASIC OPERATIONS</div>
+      <div class="scene-timing">1:10 – 2:10 (Frames 2100 – 3900)</div>
+      <div class="scene-desc">
+        Matrix addition: Dimension matching requirement. Corresponding entries highlighted and combined. Scalar multiplication: Scalar 2 sweeps through all entries uniformly.
+      </div>
+      <div class="scene-math">A+B = [3 2; 4 6], 2A = [2 4; 6 8]</div>
+    </div>
+
+    <!-- Scene 04 -->
+    <div class="scene-card highlight">
+      <span class="badge red">SCENE 04 // 06 (CENTERPIECE)</span>
+      <div class="scene-title">MATRIX MULTIPLICATION</div>
+      <div class="scene-timing">2:10 – 3:55 (Frames 3900 – 7050)</div>
+      <div class="scene-desc">
+        Inner dimension compatibility rule (2 = 2). Signal Red row-by-column inner product animation. Step-by-step intermediate terms for all 4 cells: c11, c12, c21, c22.
+      </div>
+      <div class="scene-math">AB = [(1·2+2·1) (1·0+2·2); ...] = [4 4; 10 8]</div>
+    </div>
+
+    <!-- Scene 05 -->
+    <div class="scene-card">
+      <span class="badge">SCENE 05 // 06</span>
+      <div class="scene-title">MATHEMATICAL INSIGHT</div>
+      <div class="scene-timing">3:55 – 4:35 (Frames 7050 – 8250)</div>
+      <div class="scene-desc">
+        3-way comparison of operations (Addition vs Scalar vs Multiplication). Non-commutativity demonstration: Calculating BA = [2 4; 7 10] proving AB ≠ BA.
+      </div>
+      <div class="scene-math">ORDER MATTERS: AB ≠ BA</div>
+    </div>
+
+    <!-- Scene 06 -->
+    <div class="scene-card">
+      <span class="badge red">SCENE 06 // 06</span>
+      <div class="scene-title">THE FINAL TAKEAWAY</div>
+      <div class="scene-timing">4:35 – 5:00 (Frames 8250 – 9000)</div>
+      <div class="scene-desc">
+        Synthesis of the 3 fundamental matrix principles. Philosophical aphorism on matrices as transformation structures. Final production credits & AI disclosure.
+      </div>
+      <div class="scene-math">MATRICES ARE MORE THAN ARRAYS OF NUMBERS.</div>
+    </div>
+  </div>
+</body>
+</html>
