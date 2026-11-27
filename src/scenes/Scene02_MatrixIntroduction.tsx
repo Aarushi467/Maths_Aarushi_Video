@@ -14,44 +14,45 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Timing breakdown (1200 frames = 40 seconds)
-  // Phase 1: Definition & Matrix A appearance (frames 0 - 350)
-  // Phase 2: Rows and Columns demonstration (frames 350 - 750)
-  // Phase 3: Notation a_ij & Matrix B introduction (frames 750 - 1175)
-  // Phase 4: Exit transition (frames 1175 - 1200)
+  // Timing breakdown (1620 frames = 54.0 seconds)
+  // Phase 1: Definition & Matrix A appearance (frames 0 - 280)
+  // Phase 2: Rows and Columns demonstration (frames 280 - 680)
+  // Phase 3: Dimension Law & Notation a_ij (frames 680 - 1290)
+  // Phase 4: Matrix B Introduction & Preparation (frames 1290 - 1595)
+  // Phase 5: Exit transition (frames 1595 - 1620)
 
   const entrance = spring({ frame, fps, config: DESIGN_TOKENS.springs.snappy });
 
   // Rows and Columns active phase
-  const showRows = frame >= 350 && frame < 550;
-  const showCols = frame >= 550 && frame < 750;
+  const showRows = frame >= 280 && frame < 500;
+  const showCols = frame >= 500 && frame < 680;
 
   // Active highlighted row or column
-  const highlightedRow = showRows ? (frame < 450 ? 0 : 1) : null;
-  const highlightedCol = showCols ? (frame < 650 ? 0 : 1) : null;
+  const highlightedRow = showRows ? (frame < 390 ? 0 : 1) : null;
+  const highlightedCol = showCols ? (frame < 590 ? 0 : 1) : null;
 
-  // Entry notation focus (frames 750 - 1000)
-  const isNotationPhase = frame >= 750;
+  // Entry notation focus (frames 980 - 1290)
+  const isNotationPhase = frame >= 980 && frame < 1290;
   let activeEntryKey: string | null = null;
-  if (frame >= 750 && frame < 820) activeEntryKey = '0,0'; // a11 = 1
-  else if (frame >= 820 && frame < 890) activeEntryKey = '0,1'; // a12 = 2
-  else if (frame >= 890 && frame < 960) activeEntryKey = '1,0'; // a21 = 3
-  else if (frame >= 960 && frame < 1020) activeEntryKey = '1,1'; // a22 = 4
+  if (frame >= 980 && frame < 1050) activeEntryKey = '0,0'; // a11 = 1
+  else if (frame >= 1050 && frame < 1130) activeEntryKey = '0,1'; // a12 = 2
+  else if (frame >= 1130 && frame < 1210) activeEntryKey = '1,0'; // a21 = 3
+  else if (frame >= 1210 && frame < 1290) activeEntryKey = '1,1'; // a22 = 4
 
   const cellHighlightsA: Record<string, 'signal_red' | 'ink_black' | 'stone_grey'> = {};
   if (activeEntryKey) {
     cellHighlightsA[activeEntryKey] = 'signal_red';
   }
 
-  // Matrix B entrance at frame 1020
+  // Matrix B entrance at frame 1290 ("Now let's introduce our second matrix, matrix B...")
   const matrixBEntrance = spring({
-    frame: frame - 1020,
+    frame: frame - 1290,
     fps,
     config: DESIGN_TOKENS.springs.snappy,
   });
 
-  // Exit wipe transition at frame 1175-1200
-  const exitWipe = interpolate(frame, [1175, 1200], [0, 1], {
+  // Exit wipe transition at frame 1595-1620
+  const exitWipe = interpolate(frame, [1595, 1620], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -74,16 +75,16 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
       <Sequence from={0} durationInFrames={30}>
         <Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} />
       </Sequence>
-      <Sequence from={350} durationInFrames={30}>
+      <Sequence from={280} durationInFrames={30}>
         <Audio src={staticFile('audio/snap.mp3')} volume={0.7} />
       </Sequence>
-      <Sequence from={550} durationInFrames={30}>
+      <Sequence from={500} durationInFrames={30}>
         <Audio src={staticFile('audio/snap.mp3')} volume={0.7} />
       </Sequence>
-      <Sequence from={750} durationInFrames={30}>
+      <Sequence from={980} durationInFrames={30}>
         <Audio src={staticFile('audio/snap.mp3')} volume={0.6} />
       </Sequence>
-      <Sequence from={1020} durationInFrames={30}>
+      <Sequence from={1290} durationInFrames={30}>
         <Audio src={staticFile('audio/stamp.mp3')} volume={0.8} />
       </Sequence>
 
@@ -275,7 +276,7 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
           />
 
           {/* Matrix B (Docking in) */}
-          {frame >= 1000 && (
+          {frame >= 1290 && (
             <div
               style={{
                 opacity: matrixBEntrance,

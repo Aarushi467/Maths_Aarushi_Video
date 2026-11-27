@@ -13,30 +13,30 @@ export const Scene01_Hook: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // 3-SECOND HOOK (Lemo-Opuscar): Immediate kinetic impact
-  // Beat 1: Oversized numbers entering grid (frames 0 - 220)
-  // Beat 2: Clamping into matrix + Title reveal (frames 220 - 540)
-  // Beat 3: Question & Thesis (frames 540 - 875)
-  // Beat 4: Razor-sharp exit wipe (frames 875 - 900)
+  // Beat 1: Oversized numbers entering grid (frames 0 - 450)
+  // Beat 2: Clamping into matrix + Title reveal (frames 450 - 660)
+  // Beat 3: Question & Thesis (frames 660 - 1055)
+  // Beat 4: Razor-sharp exit wipe (frames 1055 - 1080)
 
-  // Floating numbers animating into matrix positions
-  const num1Pos = spring({ frame: frame - 15, fps, config: DESIGN_TOKENS.springs.punchy });
-  const num2Pos = spring({ frame: frame - 35, fps, config: DESIGN_TOKENS.springs.punchy });
-  const num3Pos = spring({ frame: frame - 55, fps, config: DESIGN_TOKENS.springs.punchy });
-  const num4Pos = spring({ frame: frame - 75, fps, config: DESIGN_TOKENS.springs.punchy });
+  // Floating numbers animating into matrix positions (synchronized with vocal enumeration)
+  const num1Pos = spring({ frame: frame - 100, fps, config: DESIGN_TOKENS.springs.punchy });
+  const num2Pos = spring({ frame: frame - 160, fps, config: DESIGN_TOKENS.springs.punchy });
+  const num3Pos = spring({ frame: frame - 240, fps, config: DESIGN_TOKENS.springs.punchy });
+  const num4Pos = spring({ frame: frame - 320, fps, config: DESIGN_TOKENS.springs.punchy });
 
-  // Brackets clamp at frame 210
-  const bracketSpring = spring({ frame: frame - 210, fps, config: DESIGN_TOKENS.springs.snappy });
+  // Brackets clamp at frame 450 ("Bring them together in a grid of rows and columns...")
+  const bracketSpring = spring({ frame: frame - 450, fps, config: DESIGN_TOKENS.springs.snappy });
 
-  // Title typography reveal at frame 250
-  const titleOpacity = interpolate(frame, [240, 280], [0, 1], { extrapolateRight: 'clamp' });
-  const titleY = interpolate(frame, [240, 280], [30, 0], { extrapolateRight: 'clamp' });
+  // Title typography reveal at frame 500 ("...and suddenly you have a matrix")
+  const titleOpacity = interpolate(frame, [500, 540], [0, 1], { extrapolateRight: 'clamp' });
+  const titleY = interpolate(frame, [500, 540], [30, 0], { extrapolateRight: 'clamp' });
 
-  // Question reveal at frame 500
-  const questionOpacity = interpolate(frame, [500, 540], [0, 1], { extrapolateRight: 'clamp' });
-  const questionScale = spring({ frame: frame - 500, fps, config: DESIGN_TOKENS.springs.snappy });
+  // Question reveal at frame 660 ("Welcome to Project Matrix...")
+  const questionOpacity = interpolate(frame, [660, 700], [0, 1], { extrapolateRight: 'clamp' });
+  const questionScale = spring({ frame: frame - 660, fps, config: DESIGN_TOKENS.springs.snappy });
 
-  // Exit wipe transition at frame 875-900 (Dual-blade transition)
-  const exitWipe = interpolate(frame, [875, 900], [0, 1], {
+  // Exit wipe transition at frame 1055-1080 (Dual-blade transition)
+  const exitWipe = interpolate(frame, [1055, 1080], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -60,11 +60,14 @@ export const Scene01_Hook: React.FC = () => {
       <Sequence from={0} durationInFrames={30}>
         <Audio src={staticFile('audio/whoosh.mp3')} volume={0.6} />
       </Sequence>
-      <Sequence from={210} durationInFrames={30}>
+      <Sequence from={450} durationInFrames={30}>
         <Audio src={staticFile('audio/snap.mp3')} volume={0.8} />
       </Sequence>
       <Sequence from={500} durationInFrames={30}>
         <Audio src={staticFile('audio/stamp.mp3')} volume={0.7} />
+      </Sequence>
+      <Sequence from={660} durationInFrames={30}>
+        <Audio src={staticFile('audio/snap.mp3')} volume={0.6} />
       </Sequence>
 
       {/* Exit Wipe */}

@@ -17,18 +17,18 @@ export const Scene05_Interpretation: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Timing: 1200 frames total (40 seconds)
-  // Phase 1 (frames 0 - 450): 3-Way Operations Comparison
-  // Phase 2 (frames 450 - 850): Geometric Transformation Visualizer (R3F/3D Isometric projection)
-  // Phase 3 (frames 850 - 1175): Non-Commutativity Proof AB != BA
-  // Phase 4 (frames 1175 - 1200): Exit Wipe
+  // Timing: 1485 frames total (49.5 seconds)
+  // Phase 1 (frames 0 - 320): 3-Way Operations Comparison
+  // Phase 2 (frames 320 - 800): Geometric Transformation Visualizer (R3F/3D Isometric projection)
+  // Phase 3 (frames 800 - 1460): Non-Commutativity Proof AB != BA
+  // Phase 4 (frames 1460 - 1485): Exit Wipe
 
   const entrance = spring({ frame, fps, config: DESIGN_TOKENS.springs.snappy });
 
   // Phase selection
-  const isPhase1 = frame < 450;
-  const isPhase2 = frame >= 450 && frame < 850;
-  const isPhase3 = frame >= 850;
+  const isPhase1 = frame < 320;
+  const isPhase2 = frame >= 320 && frame < 800;
+  const isPhase3 = frame >= 800;
 
   // Precomputed matrices
   const sumAB = addMatrices(MATRIX_A, MATRIX_B);
@@ -36,21 +36,21 @@ export const Scene05_Interpretation: React.FC = () => {
   const productAB = multiplyMatrices(MATRIX_A, MATRIX_B);
   const productBA = multiplyMatrices(MATRIX_B, MATRIX_A);
 
-  // Geometric 3D transformation progress (frames 480 - 750)
-  const geomProgress = interpolate(frame, [480, 750], [0, 1], {
+  // Geometric 3D transformation progress (frames 330 - 760)
+  const geomProgress = interpolate(frame, [330, 760], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  // Stamp spring for non-commutativity
+  // Stamp spring for non-commutativity (frame 1200: "matrix multiplication is generally not commutative")
   const stampSpring = spring({
-    frame: frame - 1000,
+    frame: frame - 1200,
     fps,
     config: DESIGN_TOKENS.springs.punchy,
   });
 
-  // Exit wipe transition at frame 1175-1200
-  const exitWipe = interpolate(frame, [1175, 1200], [0, 1], {
+  // Exit wipe transition at frame 1460-1485
+  const exitWipe = interpolate(frame, [1460, 1485], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -71,9 +71,9 @@ export const Scene05_Interpretation: React.FC = () => {
     >
       {/* Audio Cues */}
       <Sequence from={0} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} /></Sequence>
-      <Sequence from={450} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={850} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={1000} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.9} /></Sequence>
+      <Sequence from={320} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={800} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={1200} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.9} /></Sequence>
 
       {/* Exit Wipe */}
       <CinematicWipe progress={exitWipe} type="dual-blade" />
@@ -372,7 +372,7 @@ export const Scene05_Interpretation: React.FC = () => {
           </div>
 
           {/* Warning Stamp Banner */}
-          {frame >= 1000 && (
+          {frame >= 1200 && (
             <div
               style={{
                 backgroundColor: COLORS.SIGNAL_RED,

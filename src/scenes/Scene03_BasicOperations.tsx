@@ -14,19 +14,19 @@ export const Scene03_BasicOperations: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Timing: 1800 frames total (60 seconds)
-  // Section 1: Matrix Addition A + B (frames 0 - 900)
-  //   - Dimension Check: frames 0 - 250
-  //   - Cell-by-cell additions: frames 250 - 750
-  //   - Result hold: frames 750 - 900
-  // Section 2: Scalar Multiplication 2A (frames 900 - 1800)
-  //   - Intro scalar 2: frames 900 - 1100
-  //   - Multiplying each cell: frames 1100 - 1600
-  //   - Result hold: frames 1600 - 1775
-  //   - Exit wipe: frames 1775 - 1800
+  // Timing: 2025 frames total (67.5 seconds)
+  // Section 1: Matrix Addition A + B (frames 0 - 1140 / 38.0s)
+  //   - Dimension Check: frames 0 - 470
+  //   - Cell-by-cell additions: frames 470 - 950
+  //   - Result hold & interpretation: frames 950 - 1140
+  // Section 2: Scalar Multiplication 2A (frames 1140 - 2025 / 29.5s)
+  //   - Intro scalar 2: frames 1140 - 1520
+  //   - Multiplying each cell: frames 1520 - 1720
+  //   - Result hold & transition: frames 1720 - 2000
+  //   - Exit wipe: frames 2000 - 2025
 
-  const isAddition = frame < 900;
-  const sectionFrame = isAddition ? frame : frame - 900;
+  const isAddition = frame < 1140;
+  const sectionFrame = isAddition ? frame : frame - 1140;
 
   const entrance = spring({ frame: sectionFrame, fps, config: DESIGN_TOKENS.springs.snappy });
 
@@ -34,16 +34,16 @@ export const Scene03_BasicOperations: React.FC = () => {
   let activeAddCell: string | null = null;
   let activeAddFormula = '';
   if (isAddition) {
-    if (sectionFrame >= 250 && sectionFrame < 380) {
+    if (sectionFrame >= 470 && sectionFrame < 590) {
       activeAddCell = '0,0';
       activeAddFormula = '1 + 2 = 3';
-    } else if (sectionFrame >= 380 && sectionFrame < 510) {
+    } else if (sectionFrame >= 590 && sectionFrame < 700) {
       activeAddCell = '0,1';
       activeAddFormula = '2 + 0 = 2';
-    } else if (sectionFrame >= 510 && sectionFrame < 640) {
+    } else if (sectionFrame >= 700 && sectionFrame < 810) {
       activeAddCell = '1,0';
       activeAddFormula = '3 + 1 = 4';
-    } else if (sectionFrame >= 640 && sectionFrame < 770) {
+    } else if (sectionFrame >= 810 && sectionFrame < 950) {
       activeAddCell = '1,1';
       activeAddFormula = '4 + 2 = 6';
     }
@@ -51,29 +51,29 @@ export const Scene03_BasicOperations: React.FC = () => {
 
   const additionOutput: (number | string)[][] = [
     [
-      sectionFrame >= 350 ? 3 : '?',
-      sectionFrame >= 480 ? 2 : '?',
+      sectionFrame >= 560 ? 3 : '?',
+      sectionFrame >= 670 ? 2 : '?',
     ],
     [
-      sectionFrame >= 610 ? 4 : '?',
-      sectionFrame >= 740 ? 6 : '?',
+      sectionFrame >= 780 ? 4 : '?',
+      sectionFrame >= 920 ? 6 : '?',
     ],
   ];
 
-  // Scalar state
+  // Scalar state (sectionFrame = frame - 1140)
   let activeScalarCell: string | null = null;
   let activeScalarFormula = '';
   if (!isAddition) {
-    if (sectionFrame >= 200 && sectionFrame < 320) {
+    if (sectionFrame >= 380 && sectionFrame < 430) {
       activeScalarCell = '0,0';
       activeScalarFormula = '2 × 1 = 2';
-    } else if (sectionFrame >= 320 && sectionFrame < 440) {
+    } else if (sectionFrame >= 430 && sectionFrame < 480) {
       activeScalarCell = '0,1';
       activeScalarFormula = '2 × 2 = 4';
-    } else if (sectionFrame >= 440 && sectionFrame < 560) {
+    } else if (sectionFrame >= 480 && sectionFrame < 530) {
       activeScalarCell = '1,0';
       activeScalarFormula = '2 × 3 = 6';
-    } else if (sectionFrame >= 560 && sectionFrame < 680) {
+    } else if (sectionFrame >= 530 && sectionFrame < 600) {
       activeScalarCell = '1,1';
       activeScalarFormula = '2 × 4 = 8';
     }
@@ -81,12 +81,12 @@ export const Scene03_BasicOperations: React.FC = () => {
 
   const scalarOutput: (number | string)[][] = [
     [
-      sectionFrame >= 300 ? 2 : '?',
-      sectionFrame >= 420 ? 4 : '?',
+      sectionFrame >= 420 ? 2 : '?',
+      sectionFrame >= 470 ? 4 : '?',
     ],
     [
-      sectionFrame >= 540 ? 6 : '?',
-      sectionFrame >= 660 ? 8 : '?',
+      sectionFrame >= 520 ? 6 : '?',
+      sectionFrame >= 590 ? 8 : '?',
     ],
   ];
 
@@ -103,8 +103,8 @@ export const Scene03_BasicOperations: React.FC = () => {
     highlightsOut[activeScalarCell] = 'signal_red';
   }
 
-  // Exit wipe transition at frame 1775-1800
-  const exitWipe = interpolate(frame, [1775, 1800], [0, 1], {
+  // Exit wipe transition at frame 2000-2025
+  const exitWipe = interpolate(frame, [2000, 2025], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -129,20 +129,21 @@ export const Scene03_BasicOperations: React.FC = () => {
       </Sequence>
       {isAddition && (
         <>
-          <Sequence from={250} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-          <Sequence from={380} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-          <Sequence from={510} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-          <Sequence from={640} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={470} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={590} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={700} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={810} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={950} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.8} /></Sequence>
         </>
       )}
       {!isAddition && (
         <>
-          <Sequence from={900} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} /></Sequence>
-          <Sequence from={1100} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-          <Sequence from={1220} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-          <Sequence from={1340} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-          <Sequence from={1460} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-          <Sequence from={1600} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.8} /></Sequence>
+          <Sequence from={1140} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} /></Sequence>
+          <Sequence from={1520} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={1570} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={1620} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={1670} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={1720} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.8} /></Sequence>
         </>
       )}
 

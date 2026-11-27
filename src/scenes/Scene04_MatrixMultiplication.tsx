@@ -18,14 +18,14 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Timing segments (total: 3150 frames = 105 seconds)
-  // Phase 0: Intro & Dimension Rule (frames 0 - 300)
-  // Phase 1: Cell (1, 1) calculation (frames 300 - 950)
-  // Phase 2: Cell (1, 2) calculation (frames 950 - 1600)
-  // Phase 3: Cell (2, 1) calculation (frames 1600 - 2250)
-  // Phase 4: Cell (2, 2) calculation (frames 2250 - 2900)
-  // Phase 5: Assembly & Summary (frames 2900 - 3125)
-  // Phase 6: Exit Wipe (frames 3125 - 3150)
+  // Timing segments (total: 3405 frames = 113.5 seconds)
+  // Phase 0: Intro & Dimension Rule (frames 0 - 1230)
+  // Phase 1: Cell (1, 1) calculation (frames 1230 - 1760)
+  // Phase 2: Cell (1, 2) calculation (frames 1760 - 2200)
+  // Phase 3: Cell (2, 1) calculation (frames 2200 - 2670)
+  // Phase 4: Cell (2, 2) calculation (frames 2670 - 2970)
+  // Phase 5: Assembly & Summary (frames 2970 - 3380)
+  // Phase 6: Exit Wipe (frames 3380 - 3405)
 
   // Spring entrances
   const entrance = spring({
@@ -40,39 +40,39 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
   let activeRow: number | null = null;
   let activeCol: number | null = null;
 
-  if (frame >= 300 && frame < 950) {
+  if (frame >= 1230 && frame < 1760) {
     activeStepIndex = 0; // c_11
     activeRow = 0;
     activeCol = 0;
-    stepProgress = interpolate(frame, [300, 900], [0, 1], {
+    stepProgress = interpolate(frame, [1230, 1720], [0, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
-  } else if (frame >= 950 && frame < 1600) {
+  } else if (frame >= 1760 && frame < 2200) {
     activeStepIndex = 1; // c_12
     activeRow = 0;
     activeCol = 1;
-    stepProgress = interpolate(frame, [950, 1550], [0, 1], {
+    stepProgress = interpolate(frame, [1760, 2160], [0, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
-  } else if (frame >= 1600 && frame < 2250) {
+  } else if (frame >= 2200 && frame < 2670) {
     activeStepIndex = 2; // c_21
     activeRow = 1;
     activeCol = 0;
-    stepProgress = interpolate(frame, [1600, 2200], [0, 1], {
+    stepProgress = interpolate(frame, [2200, 2630], [0, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
-  } else if (frame >= 2250 && frame < 2900) {
+  } else if (frame >= 2670 && frame < 2970) {
     activeStepIndex = 3; // c_22
     activeRow = 1;
     activeCol = 1;
-    stepProgress = interpolate(frame, [2250, 2850], [0, 1], {
+    stepProgress = interpolate(frame, [2670, 2930], [0, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
-  } else if (frame >= 2900) {
+  } else if (frame >= 2970) {
     activeStepIndex = 4; // Complete assembly
   }
 
@@ -85,12 +85,12 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
   // Output matrix cells revealed progressively
   const outputData: (string | number)[][] = [
     [
-      frame >= 850 ? 4 : '?',
-      frame >= 1500 ? 4 : '?',
+      frame >= 1720 ? 4 : '?',
+      frame >= 2160 ? 4 : '?',
     ],
     [
-      frame >= 2150 ? 10 : '?',
-      frame >= 2800 ? 8 : '?',
+      frame >= 2630 ? 10 : '?',
+      frame >= 2930 ? 8 : '?',
     ],
   ];
 
@@ -109,10 +109,10 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
 
   // Output cell highlights
   const cellHighlightsResult: Record<string, 'signal_red' | 'ink_black' | 'stone_grey'> = {};
-  if (frame >= 850 && activeStepIndex === 0) cellHighlightsResult['0,0'] = 'signal_red';
-  if (frame >= 1500 && activeStepIndex === 1) cellHighlightsResult['0,1'] = 'signal_red';
-  if (frame >= 2150 && activeStepIndex === 2) cellHighlightsResult['1,0'] = 'signal_red';
-  if (frame >= 2800 && activeStepIndex === 3) cellHighlightsResult['1,1'] = 'signal_red';
+  if (frame >= 1720 && activeStepIndex === 0) cellHighlightsResult['0,0'] = 'signal_red';
+  if (frame >= 2160 && activeStepIndex === 1) cellHighlightsResult['0,1'] = 'signal_red';
+  if (frame >= 2630 && activeStepIndex === 2) cellHighlightsResult['1,0'] = 'signal_red';
+  if (frame >= 2930 && activeStepIndex === 3) cellHighlightsResult['1,1'] = 'signal_red';
   if (activeStepIndex === 4) {
     cellHighlightsResult['0,0'] = 'signal_red';
     cellHighlightsResult['0,1'] = 'signal_red';
@@ -120,8 +120,8 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
     cellHighlightsResult['1,1'] = 'signal_red';
   }
 
-  // Exit wipe transition at frame 3125-3150
-  const exitWipe = interpolate(frame, [3125, 3150], [0, 1], {
+  // Exit wipe transition at frame 3380-3405
+  const exitWipe = interpolate(frame, [3380, 3405], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -142,15 +142,15 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
     >
       {/* Audio Cues */}
       <Sequence from={0} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} /></Sequence>
-      <Sequence from={300} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={850} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
-      <Sequence from={950} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={1500} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
-      <Sequence from={1600} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={2150} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
-      <Sequence from={2250} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={2800} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
-      <Sequence from={2900} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.9} /></Sequence>
+      <Sequence from={1230} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={1720} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
+      <Sequence from={1760} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={2160} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
+      <Sequence from={2200} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={2630} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
+      <Sequence from={2670} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={2930} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
+      <Sequence from={2970} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.9} /></Sequence>
 
       {/* Exit Wipe */}
       <CinematicWipe progress={exitWipe} type="dual-blade" />
@@ -200,7 +200,7 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
           <DimensionLabel
             dimA={{ rows: 2, cols: 2 }}
             dimB={{ rows: 2, cols: 2 }}
-            highlightInner={frame >= 60}
+            highlightInner={frame >= 800}
           />
         </div>
 

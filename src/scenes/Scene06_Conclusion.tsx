@@ -11,25 +11,25 @@ export const Scene06_Conclusion: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Timing: 750 frames (25 seconds)
-  // Part 1: Three Takeaway Cards (frames 0 - 450)
-  // Part 2: Hero Aphorism & Production Credits (frames 450 - 750)
-  // Final smooth fade (frames 720 - 750)
+  // Timing: 1035 frames (34.5 seconds)
+  // Part 1: Three Takeaway Cards (frames 0 - 540)
+  // Part 2: Hero Aphorism & Production Credits (frames 540 - 1035)
+  // Final smooth fade to black (frames 990 - 1035)
 
   const entrance = spring({ frame, fps, config: DESIGN_TOKENS.springs.snappy });
 
   const card1 = spring({ frame: frame - 30, fps, config: DESIGN_TOKENS.springs.snappy });
-  const card2 = spring({ frame: frame - 90, fps, config: DESIGN_TOKENS.springs.snappy });
-  const card3 = spring({ frame: frame - 150, fps, config: DESIGN_TOKENS.springs.snappy });
+  const card2 = spring({ frame: frame - 180, fps, config: DESIGN_TOKENS.springs.snappy });
+  const card3 = spring({ frame: frame - 360, fps, config: DESIGN_TOKENS.springs.snappy });
 
-  const isCredits = frame >= 450;
+  const isCredits = frame >= 540;
   const creditsEntrance = spring({
-    frame: frame - 450,
+    frame: frame - 540,
     fps,
     config: DESIGN_TOKENS.springs.snappy,
   });
 
-  const finalFade = interpolate(frame, [720, 750], [1, 0], {
+  const finalFade = interpolate(frame, [990, 1035], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -52,9 +52,9 @@ export const Scene06_Conclusion: React.FC = () => {
       {/* Audio Cues */}
       <Sequence from={0} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} /></Sequence>
       <Sequence from={30} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={90} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={150} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={450} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.9} /></Sequence>
+      <Sequence from={180} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={360} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={540} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.9} /></Sequence>
 
       {/* Living Geometry Background Motion System */}
       <LivingGeometry sceneId="scene06" />

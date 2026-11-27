@@ -83,17 +83,46 @@ In Phase 2, the production pipeline was upgraded through deep research into five
 
 ## 5. Master Render Outputs
 
-All three production versions are permanently preserved in `renders/`:
-- **Original Phase 1 Video**: `renders/project-matrix-original.mp4` (5:00.01 @ 30 FPS, 16.9 MB)
-- **Enhanced Phase 2 Master Video**: `renders/project-matrix-final.mp4` (5:00.00 @ 30 FPS, 17.4 MB)
-- **Living Geometry Final Enhanced Video**: `renders/project-matrix-enhanced.mp4` (5:00.00 @ 30 FPS, 17.8 MB)
+All production milestones and master versions are permanently preserved in `renders/`:
+- **Definitive Vocal Master Film**: `renders/project-matrix-voiceover-final.mp4` (5:55.00 @ 30 FPS, 10,650 frames, 32.9 MB)
+  - Features the creator's real voice-over with professional 6-stage studio audio restoration.
+  - Frame-perfect synchronization across all 6 scenes.
+  - Broadcast standard mastering: `-15.8 LUFS` integrated loudness, `-1.0 dBFS` true peak, ambient soundtrack ducked at $-28\text{ dB}$ (4% volume).
+  - 100% human authenticity (zero AI voice generation or cloning).
+- **Living Geometry Visual Enhanced Video**: `renders/project-matrix-enhanced.mp4` (5:00.00 @ 30 FPS, 9,000 frames, 27.8 MB)
+- **Enhanced Phase 2 Master Video**: `renders/project-matrix-final.mp4` (5:00.00 @ 30 FPS, 9,000 frames, 17.4 MB)
+- **Original Phase 1 Video**: `renders/project-matrix-original.mp4` (5:00.01 @ 30 FPS, 9,000 frames, 16.9 MB)
 
 ---
 
-## 6. Repository Structure
+## 6. Audio Engineering & Voice Restoration
+
+The creator's original recording (`audio/matrix_voiceover.m4a`) was preserved 100% untouched and enhanced through a professional non-destructive restoration pipeline documented in `audio/audio-processing-notes.md`:
+
+1. **Subsonic Highpass Filter (85 Hz, 24 dB/oct)**: Eliminates room rumble, desk thumps, and electrical hum below the vocal fundamental.
+2. **FFT Noise Reduction (`afftdn`, 12 dB)**: Removes steady air hiss without introducing watery phase artifacts.
+3. **Parametric Vocal Equalization**:
+   - `+1.8 dB @ 220 Hz` (Q=1.2): Restores chest warmth and vocal body.
+   - `-1.8 dB @ 500 Hz` (Q=1.5): Removes hollow cardboard room boxiness.
+   - `+2.5 dB @ 3,200 Hz` (Q=1.4): Enhances speech intelligibility and consonant crispness.
+   - `+1.5 dB @ 10,000 Hz`: Adds smooth broadcast air sheen.
+4. **Precision De-Esser**: Tames sibilant 's' and 'sh' transients between 5.5 kHz and 7.5 kHz.
+5. **Transparent Dynamic Compression**: 10ms attack / 150ms release smooths vocal transients while preserving natural breaths.
+6. **Two-Pass EBU R128 Mastering**: Normalizes output to `-16.0 LUFS` integrated loudness and `-1.0 dBTP` true peak limit.
+
+Master vocal deliverable: `audio/matrix_voiceover-enhanced.wav` (48 kHz, 24-bit PCM WAV).
+
+---
+
+## 7. Repository Structure
 
 ```
+├── audio/
+│   ├── matrix_voiceover.m4a            # Original raw creator vocal recording (untouched)
+│   ├── matrix_voiceover-enhanced.wav   # Studio-restored vocal master (-16 LUFS, 48kHz 24-bit)
+│   └── audio-processing-notes.md       # Audio engineering & restoration report
 ├── docs/
+│   ├── script.md                       # Approved spoken narration script with cues
 │   ├── living-geometry-enhancement.md  # Master Living Geometry post-production report
 │   ├── phase-2-initial-audit.md        # Comprehensive Phase 1 audit & baseline
 │   ├── animation-repository-research.md # 5-repository post-production research report
@@ -110,30 +139,31 @@ All three production versions are permanently preserved in `renders/`:
 │       ├── hyperframes/
 │       └── react-three-fiber/
 ├── renders/
-│   ├── project-matrix-original.mp4     # Preserved Phase 1 output
+│   ├── project-matrix-voiceover-final.mp4 # Definitive vocal master film (355s, 10,650 frames)
+│   ├── project-matrix-enhanced.mp4     # Living Geometry visual master
 │   ├── project-matrix-final.mp4        # Enhanced Phase 2 master film
-│   └── phase2_frame_*.png              # QA still frames (100, 1400, 2800, 4800, 7600, 8600)
+│   └── project-matrix-original.mp4     # Preserved Phase 1 output
 ├── src/
 │   ├── components/                     # Reusable Neo-Brutalist & Swiss components
 │   ├── scenes/                         # Six scene compositions (01 Hook to 06 Conclusion)
 │   ├── mathematics/                    # Pure matrix calculations and types
 │   ├── styles/                         # Colors, grid, typography, tokens
-│   ├── ProjectMatrix.tsx               # Remotion Series composition (9000 frames)
+│   ├── ProjectMatrix.tsx               # Remotion Series composition (10,650 frames)
 │   └── Root.tsx                        # Remotion Root registration
 └── package.json
 ```
 
 ---
 
-## 7. Build & Render Commands
+## 8. Build & Render Commands
 
 ```bash
 # Typecheck source code
 npx tsc --noEmit
 
 # Render still QA frame
-npx remotion still src/index.ts ProjectMatrix renders/frame_100.png --frame=100 --gl=angle
+npx remotion still src/index.ts ProjectMatrix renders/frame_500.png --frame=500 --gl=angle
 
-# Render full master video (5 minutes, 9000 frames)
-npx remotion render src/index.ts ProjectMatrix renders/project-matrix-final.mp4 --concurrency=6 --gl=angle
+# Render full master video with creator voiceover (5m 55s, 10,650 frames)
+npx remotion render src/index.ts ProjectMatrix renders/project-matrix-voiceover-final.mp4 --concurrency=6 --gl=angle
 ```

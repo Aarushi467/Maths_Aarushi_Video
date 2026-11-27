@@ -2,5 +2,6 @@ node_modules/
 .DS_Store
 *.log
 .remotion/
+build/
 tooling/research/
 tooling/animation-research/

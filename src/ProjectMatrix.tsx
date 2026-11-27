@@ -17,41 +17,47 @@ export const ProjectMatrix: React.FC = () => {
         backgroundColor: '#F4F0E8',
       }}
     >
-      {/* Background Ambient Grid Soundtrack */}
+      {/* Enhanced Master Vocal Track (Creator Voiceover - Studio Balanced at -16 LUFS) */}
+      <Audio
+        src={staticFile('audio/voiceover.wav')}
+        volume={1.0}
+      />
+
+      {/* Background Ambient Grid Soundtrack (Ducked to -28 dB / 4% volume for vocal clarity) */}
       <Audio
         loop
         src={staticFile('music/ambient_grid.mp3')}
-        volume={0.1}
+        volume={0.04}
       />
 
       <Series>
-        {/* SCENE 01: THE HOOK (30s = 900 frames) */}
-        <Series.Sequence durationInFrames={900}>
+        {/* SCENE 01: THE HOOK (36.0s = 1080 frames) */}
+        <Series.Sequence durationInFrames={1080}>
           <Scene01_Hook />
         </Series.Sequence>
 
-        {/* SCENE 02: MEET THE MATRIX (40s = 1200 frames) */}
-        <Series.Sequence durationInFrames={1200}>
+        {/* SCENE 02: MEET THE MATRIX (54.0s = 1620 frames) */}
+        <Series.Sequence durationInFrames={1620}>
           <Scene02_MatrixIntroduction />
         </Series.Sequence>
 
-        {/* SCENE 03: ADDITION & SCALAR MULTIPLICATION (60s = 1800 frames) */}
-        <Series.Sequence durationInFrames={1800}>
+        {/* SCENE 03: ADDITION & SCALAR MULTIPLICATION (67.5s = 2025 frames) */}
+        <Series.Sequence durationInFrames={2025}>
           <Scene03_BasicOperations />
         </Series.Sequence>
 
-        {/* SCENE 04: MATRIX MULTIPLICATION — THE MAIN EVENT (105s = 3150 frames) */}
-        <Series.Sequence durationInFrames={3150}>
+        {/* SCENE 04: MATRIX MULTIPLICATION — THE MAIN EVENT (113.5s = 3405 frames) */}
+        <Series.Sequence durationInFrames={3405}>
           <Scene04_MatrixMultiplication />
         </Series.Sequence>
 
-        {/* SCENE 05: INTERPRETATION & NON-COMMUTATIVITY (40s = 1200 frames) */}
-        <Series.Sequence durationInFrames={1200}>
+        {/* SCENE 05: INTERPRETATION & NON-COMMUTATIVITY (49.5s = 1485 frames) */}
+        <Series.Sequence durationInFrames={1485}>
           <Scene05_Interpretation />
         </Series.Sequence>
 
-        {/* SCENE 06: THE FINAL TAKEAWAY (25s = 750 frames) */}
-        <Series.Sequence durationInFrames={750}>
+        {/* SCENE 06: THE FINAL TAKEAWAY (34.5s = 1035 frames) */}
+        <Series.Sequence durationInFrames={1035}>
           <Scene06_Conclusion />
         </Series.Sequence>
       </Series>

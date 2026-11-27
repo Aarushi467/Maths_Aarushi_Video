@@ -7,11 +7,11 @@ import { ExperimentLivingGeometry } from './experiments/ExperimentLivingGeometry
 export const Root: React.FC = () => {
   return (
     <>
-      {/* Complete Master Film: Project Matrix (9000 frames = 300s = 5m 00s @ 30fps) */}
+      {/* Complete Master Film: Project Matrix (10650 frames = 355.0s = 5m 55s @ 30fps) */}
       <Composition
         id="ProjectMatrix"
         component={ProjectMatrix}
-        durationInFrames={9000}
+        durationInFrames={10650}
         fps={30}
         width={1920}
         height={1080}
