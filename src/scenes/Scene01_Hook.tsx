@@ -5,6 +5,7 @@ import { TYPOGRAPHY } from '../styles/typography';
 import { GRID } from '../styles/grid';
 import { DESIGN_TOKENS } from '../styles/designTokens';
 import { MatrixBracket } from '../components/MatrixBracket';
+import { CinematicWipe } from '../components/CinematicWipe';
 
 export const Scene01_Hook: React.FC = () => {
   const frame = useCurrentFrame();
@@ -30,6 +31,12 @@ export const Scene01_Hook: React.FC = () => {
   // Question reveal at frame 500
   const questionOpacity = interpolate(frame, [500, 540], [0, 1], { extrapolateRight: 'clamp' });
 
+  // Exit wipe transition at frame 875-900
+  const exitWipe = interpolate(frame, [875, 900], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
   return (
     <div
       style={{
@@ -45,6 +52,7 @@ export const Scene01_Hook: React.FC = () => {
         boxSizing: 'border-box',
       }}
     >
+      <CinematicWipe progress={exitWipe} />
       {/* 12-Column Swiss Grid Background */}
       <div
         style={{

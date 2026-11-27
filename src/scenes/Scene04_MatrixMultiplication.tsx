@@ -8,6 +8,7 @@ import { HeaderBanner } from '../components/HeaderBanner';
 import { Matrix } from '../components/Matrix';
 import { DimensionLabel } from '../components/DimensionLabel';
 import { CalculationPanel } from '../components/CalculationPanel';
+import { EditorialCallout } from '../components/EditorialCallout';
 import { MATRIX_A, MATRIX_B } from '../mathematics/matrices';
 import { getMultiplicationStepDetails } from '../mathematics/operations';
 
@@ -258,20 +259,14 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
           </div>
 
           {/* Educational Note */}
-          <div
-            style={{
-              fontFamily: TYPOGRAPHY.fontFamily.body,
-              fontSize: TYPOGRAPHY.fontSize.micro,
-              fontWeight: TYPOGRAPHY.fontWeight.medium,
-              color: COLORS.INK_BLACK,
-              borderTop: `2px solid ${COLORS.STONE_GREY}`,
-              paddingTop: 14,
-              maxWidth: 420,
-              lineHeight: 1.4,
-            }}
-          >
-            Each output entry is the <strong>dot product</strong> of Row <span style={{ color: COLORS.SIGNAL_RED }}>i</span> of A and Column <span style={{ color: COLORS.INK_BLACK, fontWeight: 'bold' }}>j</span> of B.
-          </div>
+          <EditorialCallout
+            category="CORE MECHANISM"
+            headline="THE ROW-BY-COLUMN DOT PRODUCT"
+            body="Each output entry is the dot product of Row i of Matrix A and Column j of Matrix B. Inner dimensions must match for terms to align."
+            theme="dark"
+            accentBorder
+            maxWidth={440}
+          />
         </div>
 
         {/* Center: Live Calculation Theater */}

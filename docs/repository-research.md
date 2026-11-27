@@ -72,6 +72,30 @@
 
 ---
 
-## 5. Synthesis: Studio Pipeline for Project Matrix
+## 5. Master Directive: The Five Research Repositories (`tooling/research/`)
+
+In accordance with the Master Directive, five advanced animation engineering repositories were cloned into `tooling/research/` and thoroughly evaluated:
+
+1. **`huashu-art-motion`** (`tooling/research/huashu-art-motion`):
+   - Studied `t1_3b1b.md` (3Blue1Brown math grammar) and `y2_vox.md` (Vox editorial motion graphics).
+   - Extracted concept-to-color semantic binding, wait-state immobility for cognitive focus, and hard editorial camera tracking.
+2. **`lemo-opuscar`** (`tooling/research/lemo-opuscar`):
+   - Studied `DIRECTOR.md` and `TECHNIQUE.md`.
+   - Extracted the 3-second hook rule, the "Native Move" principle at the film's climax, and -14 LUFS sound mixing.
+3. **`OpenMontage`** (`tooling/research/OpenMontage`):
+   - Studied `remotion-composer/src/CinematicRenderer.tsx` and `SCENE_TYPES.md`.
+   - Adapted `CalloutBox` and `ComparisonCard` into `EditorialCallout.tsx` with high-contrast Neo-Brutalist borders.
+4. **`hyperframes`** (`tooling/research/hyperframes`):
+   - Studied `packages/shader-transitions` and seam loops.
+   - Adapted geometric slit wipe transitions into `CinematicWipe.tsx` with Signal Red leading edges.
+5. **`react-three-fiber`** (`tooling/research/react-three-fiber`):
+   - Studied 3D scene graphs and matrix transformation spaces.
+   - Created `GeometricTransformation3D.tsx` to visualize how matrices transform basis vectors $\hat{i}$ and $\hat{j}$ in an isometric 3D coordinate space.
+
+See [`docs/advanced-animation-toolkit.md`](./advanced-animation-toolkit.md) for full architectural documentation.
+
+---
+
+## 6. Synthesis: Studio Pipeline for Project Matrix
 
 By pairing **Remotion Skills** (for deterministic, high-performance frame rendering and component architecture) with **Brag** (for razor-sharp editorial art direction, kinetic pacing, and audio-visual synchronization), Project Matrix avoids the pitfalls of generic animated presentations. It achieves the raw, disciplined clarity demanded by the Neo-Brutalist / Swiss International Typographic Design aesthetic.

@@ -6,6 +6,8 @@ import { GRID } from '../styles/grid';
 import { DESIGN_TOKENS } from '../styles/designTokens';
 import { HeaderBanner } from '../components/HeaderBanner';
 import { Matrix } from '../components/Matrix';
+import { GeometricTransformation3D } from '../components/GeometricTransformation3D';
+import { EditorialCallout } from '../components/EditorialCallout';
 import { MATRIX_A, MATRIX_B } from '../mathematics/matrices';
 import { addMatrices, scalarMultiply, multiplyMatrices } from '../mathematics/operations';
 
@@ -13,12 +15,17 @@ export const Scene05_Interpretation: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Timing: 1200 frames (40 seconds)
-  // Part 1: Structural comparison of the 3 operations (frames 0 - 600)
-  // Part 2: Non-commutativity proof AB != BA (frames 600 - 1200)
+  // Timing: 1200 frames total (40 seconds)
+  // Phase 1 (frames 0 - 500): 3-Way Operations Comparison
+  // Phase 2 (frames 500 - 850): Geometric Transformation Visualizer (R3F/3D Isometric projection)
+  // Phase 3 (frames 850 - 1200): Non-Commutativity Proof AB != BA
 
   const entrance = spring({ frame, fps, config: DESIGN_TOKENS.springs.snappy });
-  const isCommutativityPhase = frame >= 600;
+
+  // Phase selection
+  const isPhase1 = frame < 450;
+  const isPhase2 = frame >= 450 && frame < 850;
+  const isPhase3 = frame >= 850;
 
   // Precomputed matrices
   const sumAB = addMatrices(MATRIX_A, MATRIX_B);
@@ -26,8 +33,15 @@ export const Scene05_Interpretation: React.FC = () => {
   const productAB = multiplyMatrices(MATRIX_A, MATRIX_B);
   const productBA = multiplyMatrices(MATRIX_B, MATRIX_A);
 
+  // Geometric 3D transformation progress (frames 450 - 850)
+  const geomProgress = interpolate(frame, [480, 750], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  // Stamp spring for non-commutativity
   const stampSpring = spring({
-    frame: frame - 850,
+    frame: frame - 1000,
     fps,
     config: DESIGN_TOKENS.springs.punchy,
   });
@@ -67,17 +81,23 @@ export const Scene05_Interpretation: React.FC = () => {
           sceneNumber="05"
           category="THEORETICAL INSIGHT"
           title="INTERPRETATION & PROPERTIES"
-          subtitle={isCommutativityPhase ? 'NON-COMMUTATIVITY: AB ≠ BA' : 'COMPARING THE THREE OPERATIONS'}
+          subtitle={
+            isPhase1
+              ? 'COMPARING THE THREE OPERATIONS'
+              : isPhase2
+              ? 'GEOMETRIC SPACE TRANSFORMATION'
+              : 'NON-COMMUTATIVITY: AB ≠ BA'
+          }
         />
       </div>
 
-      {!isCommutativityPhase ? (
-        /* Part 1: The Three Operations Side-by-Side */
+      {/* Phase 1: 3-Way Operation Comparison */}
+      {isPhase1 && (
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: 28,
+            gap: 24,
             flex: 1,
           }}
         >
@@ -105,7 +125,7 @@ export const Scene05_Interpretation: React.FC = () => {
               style={{
                 backgroundColor: COLORS.BONE_WHITE,
                 border: `4px solid ${COLORS.INK_BLACK}`,
-                padding: '28px 24px',
+                padding: '24px 20px',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -125,12 +145,10 @@ export const Scene05_Interpretation: React.FC = () => {
               >
                 01 // ADDITION (A + B)
               </span>
-
-              <Matrix data={sumAB} entryWidth={72} entryHeight={72} />
-
+              <Matrix data={sumAB} entryWidth={68} entryHeight={68} />
               <div
                 style={{
-                  marginTop: 20,
+                  marginTop: 18,
                   textAlign: 'center',
                   fontFamily: TYPOGRAPHY.fontFamily.body,
                   fontSize: TYPOGRAPHY.fontSize.micro,
@@ -147,7 +165,7 @@ export const Scene05_Interpretation: React.FC = () => {
               style={{
                 backgroundColor: COLORS.BONE_WHITE,
                 border: `4px solid ${COLORS.INK_BLACK}`,
-                padding: '28px 24px',
+                padding: '24px 20px',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -167,12 +185,10 @@ export const Scene05_Interpretation: React.FC = () => {
               >
                 02 // SCALAR MULTIPLICATION (2A)
               </span>
-
-              <Matrix data={scaled2A} entryWidth={72} entryHeight={72} />
-
+              <Matrix data={scaled2A} entryWidth={68} entryHeight={68} />
               <div
                 style={{
-                  marginTop: 20,
+                  marginTop: 18,
                   textAlign: 'center',
                   fontFamily: TYPOGRAPHY.fontFamily.body,
                   fontSize: TYPOGRAPHY.fontSize.micro,
@@ -189,7 +205,7 @@ export const Scene05_Interpretation: React.FC = () => {
               style={{
                 backgroundColor: COLORS.BONE_WHITE,
                 border: `4px solid ${COLORS.SIGNAL_RED}`,
-                padding: '28px 24px',
+                padding: '24px 20px',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -209,12 +225,10 @@ export const Scene05_Interpretation: React.FC = () => {
               >
                 03 // MATRIX MULTIPLICATION (AB)
               </span>
-
-              <Matrix data={productAB} bracketColor={COLORS.SIGNAL_RED} entryWidth={72} entryHeight={72} />
-
+              <Matrix data={productAB} bracketColor={COLORS.SIGNAL_RED} entryWidth={68} entryHeight={68} />
               <div
                 style={{
-                  marginTop: 20,
+                  marginTop: 18,
                   textAlign: 'center',
                   fontFamily: TYPOGRAPHY.fontFamily.body,
                   fontSize: TYPOGRAPHY.fontSize.micro,
@@ -227,8 +241,50 @@ export const Scene05_Interpretation: React.FC = () => {
             </div>
           </div>
         </div>
-      ) : (
-        /* Part 2: Non-Commutativity Demonstration AB != BA */
+      )}
+
+      {/* Phase 2: Isometric 3D Geometric Space Transformation */}
+      {isPhase2 && (
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flex: 1,
+            gap: 40,
+          }}
+        >
+          {/* Left: Geometric 3D Coordinate Plane */}
+          <GeometricTransformation3D
+            matrix={MATRIX_A}
+            progress={geomProgress}
+            width={640}
+            height={460}
+            label="MATRIX A AS A GEOMETRIC TRANSFORMATION"
+          />
+
+          {/* Right: Editorial Explanation of the Columns */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 560 }}>
+            <EditorialCallout
+              category="THE GEOMETRIC AXIOM"
+              headline="COLUMNS TELL YOU WHERE BASIS VECTORS LAND"
+              body="A matrix is not merely a grid of numbers. Column 1 shows where basis vector i-hat (1, 0) lands: [1, 3]. Column 2 shows where basis vector j-hat (0, 1) lands: [2, 4]."
+              theme="dark"
+              accentBorder
+            />
+
+            <EditorialCallout
+              category="WHY ROW-BY-COLUMN?"
+              headline="AB MEANS: APPLY B FIRST, THEN APPLY A"
+              body="Multiplying two matrices AB is the algebraic composition of both geometric transformations. The output column is what happens to space after both steps!"
+              theme="light"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Phase 3: Non-Commutativity Proof AB != BA */}
+      {isPhase3 && (
         <div
           style={{
             display: 'flex',
@@ -236,7 +292,7 @@ export const Scene05_Interpretation: React.FC = () => {
             alignItems: 'center',
             justifyContent: 'center',
             flex: 1,
-            gap: 36,
+            gap: 32,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 64 }}>
@@ -248,7 +304,7 @@ export const Scene05_Interpretation: React.FC = () => {
                 alignItems: 'center',
                 backgroundColor: COLORS.BONE_WHITE,
                 border: `4px solid ${COLORS.INK_BLACK}`,
-                padding: '32px 40px',
+                padding: '28px 36px',
                 boxShadow: `8px 8px 0px ${COLORS.INK_BLACK}`,
               }}
             >
@@ -258,12 +314,12 @@ export const Scene05_Interpretation: React.FC = () => {
                   fontSize: TYPOGRAPHY.fontSize.subheading,
                   fontWeight: TYPOGRAPHY.fontWeight.bold,
                   color: COLORS.SIGNAL_RED,
-                  marginBottom: 16,
+                  marginBottom: 14,
                 }}
               >
                 AB (A FIRST, THEN B)
               </span>
-              <Matrix data={productAB} name="AB" entryWidth={96} entryHeight={96} />
+              <Matrix data={productAB} name="AB" entryWidth={88} entryHeight={88} />
             </div>
 
             {/* NOT EQUAL SYMBOL */}
@@ -286,7 +342,7 @@ export const Scene05_Interpretation: React.FC = () => {
                 alignItems: 'center',
                 backgroundColor: COLORS.BONE_WHITE,
                 border: `4px solid ${COLORS.INK_BLACK}`,
-                padding: '32px 40px',
+                padding: '28px 36px',
                 boxShadow: `8px 8px 0px ${COLORS.INK_BLACK}`,
               }}
             >
@@ -296,17 +352,17 @@ export const Scene05_Interpretation: React.FC = () => {
                   fontSize: TYPOGRAPHY.fontSize.subheading,
                   fontWeight: TYPOGRAPHY.fontWeight.bold,
                   color: COLORS.INK_BLACK,
-                  marginBottom: 16,
+                  marginBottom: 14,
                 }}
               >
                 BA (B FIRST, THEN A)
               </span>
-              <Matrix data={productBA} name="BA" entryWidth={96} entryHeight={96} />
+              <Matrix data={productBA} name="BA" entryWidth={88} entryHeight={88} />
             </div>
           </div>
 
-          {/* Stamp Banner */}
-          {frame >= 850 && (
+          {/* Warning Stamp Banner */}
+          {frame >= 1000 && (
             <div
               style={{
                 backgroundColor: COLORS.SIGNAL_RED,
