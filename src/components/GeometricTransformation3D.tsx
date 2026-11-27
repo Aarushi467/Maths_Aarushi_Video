@@ -2,6 +2,7 @@ import React from 'react';
 import { COLORS } from '../styles/colors';
 import { TYPOGRAPHY } from '../styles/typography';
 import { MatrixData } from '../mathematics/matrices';
+import { smootherstep } from './CinematicWipe';
 
 interface GeometricTransformation3DProps {
   matrix: MatrixData; // [[a, b], [c, d]]
@@ -14,24 +15,31 @@ interface GeometricTransformation3DProps {
 export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps> = ({
   matrix,
   progress,
-  width = 540,
-  height = 420,
+  width = 640,
+  height = 460,
   label = 'GEOMETRIC TRANSFORMATION OF BASIS VECTORS',
 }) => {
+  // Smooth the interpolation using 3b1b Quintic smootherstep
+  const t = smootherstep(progress);
+
   // Current interpolated matrix transformation
   // M(t) = (1 - t) * I + t * M
-  const a = (1 - progress) * 1 + progress * matrix[0][0];
-  const b = (1 - progress) * 0 + progress * matrix[0][1];
-  const c = (1 - progress) * 0 + progress * matrix[1][0];
-  const d = (1 - progress) * 1 + progress * matrix[1][1];
+  const a = (1 - t) * 1 + t * matrix[0][0];
+  const b = (1 - t) * 0 + t * matrix[0][1];
+  const c = (1 - t) * 0 + t * matrix[1][0];
+  const d = (1 - t) * 1 + t * matrix[1][1];
+
+  // Determinant: ad - bc
+  const currentDet = a * d - b * c;
+  const targetDet = matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0];
 
   // Origin point in SVG viewport
-  const originX = width * 0.42;
-  const originY = height * 0.72;
+  const originX = width * 0.44;
+  const originY = height * 0.70;
 
   // Isometric projection angle and scale
-  // We project 2D Cartesian plane (x, y) into a 2.5D / isometric perspective
-  const scale = 36;
+  // Projecting 2D Cartesian plane (x, y) into a 2.5D angled perspective
+  const scale = 40;
   const cosIso = Math.cos(Math.PI / 6); // 30 deg
   const sinIso = Math.sin(Math.PI / 6);
 
@@ -106,19 +114,34 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
           alignItems: 'center',
           backgroundColor: COLORS.INK_BLACK,
           color: COLORS.BONE_WHITE,
-          padding: '10px 16px',
+          padding: '12px 18px',
         }}
       >
-        <span
-          style={{
-            fontFamily: TYPOGRAPHY.fontFamily.mono,
-            fontSize: TYPOGRAPHY.fontSize.micro,
-            fontWeight: TYPOGRAPHY.fontWeight.bold,
-            letterSpacing: TYPOGRAPHY.letterSpacing.widest,
-          }}
-        >
-          {label}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <span
+            style={{
+              backgroundColor: COLORS.SIGNAL_RED,
+              color: COLORS.BONE_WHITE,
+              fontFamily: TYPOGRAPHY.fontFamily.mono,
+              fontSize: 12,
+              fontWeight: TYPOGRAPHY.fontWeight.bold,
+              padding: '2px 8px',
+            }}
+          >
+            SPATIAL MAP
+          </span>
+          <span
+            style={{
+              fontFamily: TYPOGRAPHY.fontFamily.mono,
+              fontSize: TYPOGRAPHY.fontSize.micro,
+              fontWeight: TYPOGRAPHY.fontWeight.bold,
+              letterSpacing: TYPOGRAPHY.letterSpacing.widest,
+            }}
+          >
+            {label}
+          </span>
+        </div>
+
         <span
           style={{
             fontFamily: TYPOGRAPHY.fontFamily.mono,
@@ -134,7 +157,7 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
       {/* SVG Canvas */}
       <svg
         width={width}
-        height={height - 80}
+        height={height - 90}
         style={{ overflow: 'visible', backgroundColor: '#F8F6F0' }}
       >
         <defs>
@@ -144,8 +167,8 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
             viewBox="0 0 10 10"
             refX="6"
             refY="5"
-            markerWidth="6"
-            markerHeight="6"
+            markerWidth="7"
+            markerHeight="7"
             orient="auto-start-reverse"
           >
             <path d="M 0 1 L 10 5 L 0 9 z" fill={COLORS.SIGNAL_RED} />
@@ -155,8 +178,8 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
             viewBox="0 0 10 10"
             refX="6"
             refY="5"
-            markerWidth="6"
-            markerHeight="6"
+            markerWidth="7"
+            markerHeight="7"
             orient="auto-start-reverse"
           >
             <path d="M 0 1 L 10 5 L 0 9 z" fill={COLORS.INK_BLACK} />
@@ -172,9 +195,9 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
             x2={line.x2}
             y2={line.y2}
             stroke={line.isAxis ? COLORS.INK_BLACK : COLORS.STONE_GREY}
-            strokeWidth={line.isAxis ? 2.5 : 1}
-            strokeOpacity={line.isAxis ? 0.9 : 0.4}
-            strokeDasharray={line.isAxis ? undefined : '4 4'}
+            strokeWidth={line.isAxis ? 3 : 1.2}
+            strokeOpacity={line.isAxis ? 0.95 : 0.4}
+            strokeDasharray={line.isAxis ? undefined : '5 4'}
           />
         ))}
 
@@ -182,9 +205,9 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
         <polygon
           points={polygonPoints}
           fill={COLORS.SIGNAL_RED}
-          fillOpacity={0.18}
+          fillOpacity={0.22}
           stroke={COLORS.SIGNAL_RED}
-          strokeWidth={2}
+          strokeWidth={2.5}
           strokeDasharray="6 3"
         />
 
@@ -195,7 +218,7 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
           x2={p10.x}
           y2={p10.y}
           stroke={COLORS.SIGNAL_RED}
-          strokeWidth={4.5}
+          strokeWidth={5}
           markerEnd="url(#arrow-red)"
         />
 
@@ -206,36 +229,57 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
           x2={p01.x}
           y2={p01.y}
           stroke={COLORS.INK_BLACK}
-          strokeWidth={4.5}
+          strokeWidth={5}
           markerEnd="url(#arrow-black)"
         />
 
         {/* Origin Circle */}
-        <circle cx={p00.x} cy={p00.y} r={5} fill={COLORS.INK_BLACK} />
+        <circle cx={p00.x} cy={p00.y} r={6} fill={COLORS.INK_BLACK} />
+        <circle cx={p00.x} cy={p00.y} r={3} fill={COLORS.BONE_WHITE} />
 
         {/* Vector i Label */}
-        <text
-          x={p10.x + 10}
-          y={p10.y - 6}
-          fontFamily={TYPOGRAPHY.fontFamily.mono}
-          fontSize="14"
-          fontWeight="bold"
-          fill={COLORS.SIGNAL_RED}
-        >
-          i-hat → [{a.toFixed(1)}, {c.toFixed(1)}]
-        </text>
+        <g transform={`translate(${p10.x + 12}, ${p10.y - 8})`}>
+          <rect
+            x={-4}
+            y={-14}
+            width={130}
+            height={22}
+            fill={COLORS.SIGNAL_RED}
+            rx={2}
+          />
+          <text
+            x={4}
+            y={2}
+            fontFamily={TYPOGRAPHY.fontFamily.mono}
+            fontSize="12"
+            fontWeight="bold"
+            fill={COLORS.BONE_WHITE}
+          >
+            î → [{a.toFixed(1)}, {c.toFixed(1)}]
+          </text>
+        </g>
 
         {/* Vector j Label */}
-        <text
-          x={p01.x - 20}
-          y={p01.y - 12}
-          fontFamily={TYPOGRAPHY.fontFamily.mono}
-          fontSize="14"
-          fontWeight="bold"
-          fill={COLORS.INK_BLACK}
-        >
-          j-hat → [{b.toFixed(1)}, {d.toFixed(1)}]
-        </text>
+        <g transform={`translate(${p01.x - 130}, ${p01.y - 14})`}>
+          <rect
+            x={-4}
+            y={-14}
+            width={130}
+            height={22}
+            fill={COLORS.INK_BLACK}
+            rx={2}
+          />
+          <text
+            x={4}
+            y={2}
+            fontFamily={TYPOGRAPHY.fontFamily.mono}
+            fontSize="12"
+            fontWeight="bold"
+            fill={COLORS.BONE_WHITE}
+          >
+            ĵ → [{b.toFixed(1)}, {d.toFixed(1)}]
+          </text>
+        </g>
       </svg>
 
       {/* Footer Info Badge */}
@@ -244,7 +288,7 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: '8px 16px',
+          padding: '10px 18px',
           backgroundColor: COLORS.BONE_WHITE,
           borderTop: `2px solid ${COLORS.INK_BLACK}`,
           fontFamily: TYPOGRAPHY.fontFamily.mono,
@@ -253,10 +297,21 @@ export const GeometricTransformation3D: React.FC<GeometricTransformation3DProps>
         }}
       >
         <span>
-          COL 1 = <strong style={{ color: COLORS.SIGNAL_RED }}>[{matrix[0][0]}, {matrix[1][0]}]</strong> (where i lands)
+          <strong>COLUMN 1:</strong> î lands at <span style={{ color: COLORS.SIGNAL_RED, fontWeight: 'bold' }}>[{matrix[0][0]}, {matrix[1][0]}]</span>
         </span>
         <span>
-          COL 2 = <strong>[{matrix[0][1]}, {matrix[1][1]}]</strong> (where j lands)
+          <strong>COLUMN 2:</strong> ĵ lands at <span style={{ fontWeight: 'bold' }}>[{matrix[0][1]}, {matrix[1][1]}]</span>
+        </span>
+        <span
+          style={{
+            backgroundColor: COLORS.INK_BLACK,
+            color: COLORS.BONE_WHITE,
+            padding: '2px 8px',
+            borderRadius: 2,
+            fontWeight: 'bold',
+          }}
+        >
+          det(A) = {currentDet.toFixed(1)} {progress >= 0.95 ? `(Area = 2, Inverted)` : ''}
         </span>
       </div>
     </div>

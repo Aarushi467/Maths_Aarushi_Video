@@ -1,17 +1,18 @@
 # PROJECT MATRIX
 ## THE ART OF MATHEMATICAL STRUCTURE
-### An Educational Animation Film on Matrices & Matrix Operations
+### An Educational Animation Film on Matrices & Matrix Operations (Phase 2 Master Edition)
 
 [![Radical Red](https://img.shields.io/badge/Art%20Direction-Radical%20Red-D92332.svg)](#)
 [![Format](https://img.shields.io/badge/Format-1080p%2030fps%20MP4-151515.svg)](#)
 [![Academic Level](https://img.shields.io/badge/Curriculum-Linear%20Algebra%20%28M3%29-A5A49C.svg)](#)
 [![Engine](https://img.shields.io/badge/Engine-Remotion%20%2F%20React%20%2F%20TypeScript-F4F0E8.svg)](#)
+[![Research Toolkit](https://img.shields.io/badge/Research-5%20Animation%20Repositories-blue.svg)](#)
 
 ---
 
 ## 1. Overview & Learning Objectives
 
-**PROJECT MATRIX** is a five-minute, motion-designed educational mathematics film conceptualized and engineered to demystify matrices, dimension compatibility, and matrix operations for undergraduate Linear Algebra and Calculus students.
+**PROJECT MATRIX** is a five-minute, motion-designed educational mathematics film conceptualized, engineered, and rendered to demystify matrices, dimension compatibility, and matrix operations for undergraduate Linear Algebra and Calculus students.
 
 Rejecting generic presentation slides, glowing sci-fi templates, and screen-recorded lectures, the film adopts an uncompromising **Neo-Brutalist × Swiss International Typographic Style** aesthetic named **Radical Red**.
 
@@ -43,6 +44,9 @@ $$
   $$AB = \begin{pmatrix} (1 \cdot 2) + (2 \cdot 1) & (1 \cdot 0) + (2 \cdot 2) \\ (3 \cdot 2) + (4 \cdot 1) & (3 \cdot 0) + (4 \cdot 2) \end{pmatrix} = \begin{pmatrix} 4 & 4 \\ 10 & 8 \end{pmatrix}$$
 - **Non-Commutativity Demonstration ($BA$)**:
   $$BA = \begin{pmatrix} (2 \cdot 1) + (0 \cdot 3) & (2 \cdot 2) + (0 \cdot 4) \\ (1 \cdot 1) + (2 \cdot 3) & (1 \cdot 2) + (2 \cdot 4) \end{pmatrix} = \begin{pmatrix} 2 & 4 \\ 7 & 10 \end{pmatrix} \neq AB$$
+- **Determinant & Orientation**:
+  $$\det(A) = (1)(4) - (2)(3) = 4 - 6 = -2$$
+  *(Signed area = 2 with spatial orientation inversion)*
 
 ---
 
@@ -59,71 +63,75 @@ The film enforces a strict four-token color system:
 
 ---
 
-## 4. Repository Structure
+## 4. Animation Engineering & The Five Research Repositories
+
+In Phase 2, the production pipeline was upgraded through deep research into five animation toolkits housed under `tooling/animation-research/`:
+
+1. **`huashu-art-motion`**:
+   - **3Blue1Brown Math Grammar (`t1_3b1b`)**: Invariant concept-to-color semantic binding, Quintic Smootherstep ($S_2(t) = 6t^5 - 15t^4 + 10t^3$), and resting immobility during cognitive absorption ("Wait时静止").
+   - **Vox Editorial Motion (`y2_vox`)**: Tactile paper cards, brutalist stamps, measurement indicators, and registration crosshairs.
+2. **`lemo-opuscar`**:
+   - **Directing Method (`DIRECTOR.md`)**: The 3-second hook rule, single-turn narrative arc, climactic "Native Move" (3D basis vector transformation), and -14 LUFS loudness mastering.
+3. **`OpenMontage`**:
+   - **Remotion Explainer Architecture**: Modular components (`HeroTitle`, `CalloutBox`, `ComparisonCard`), tuned spring physics (`damping: 15, stiffness: 180`).
+4. **`hyperframes`**:
+   - **Deterministic Transitions**: Dual-blade and split-shutter wipes (`CinematicWipe.tsx`), seam loops, and frame-accurate timing.
+5. **`react-three-fiber`**:
+   - **3D Spatial Geometry**: 2.5D isometric coordinate transformations mapping unit basis vectors $\hat{i} \to \begin{pmatrix} 1 \\ 3 \end{pmatrix}$ and $\hat{j} \to \begin{pmatrix} 2 \\ 4 \end{pmatrix}$ with signed parallelogram area display.
+
+---
+
+## 5. Master Render Outputs
+
+Both production versions are permanently preserved in `renders/`:
+- **Original Phase 1 Video**: `renders/project-matrix-original.mp4` (5:00.01 @ 30 FPS, 16.9 MB)
+- **Enhanced Phase 2 Master Video**: `renders/project-matrix-final.mp4` (5:00.00 @ 30 FPS, 1080p MP4)
+
+---
+
+## 6. Repository Structure
 
 ```
 ├── docs/
-│   ├── design-system.md              # Radical Red tokens, Swiss grid, typography
-│   ├── mathematical-verification.md   # Mathematical proofs and step-by-step arithmetic
-│   ├── repository-research.md        # Vendor repository deep dive & skills report
-│   ├── storyboard.md                 # 6-scene master timeline and storyboard
-│   ├── storyboard.pdf                # Rendered PDF storyboard document
-│   └── credits-and-disclosure.md     # Production credits and AI disclosure
-├── public/
-│   ├── audio/                        # Sound effects (snap, whoosh, stamp)
-│   └── music/                        # Ambient grid soundtrack
+│   ├── phase-2-initial-audit.md        # Comprehensive Phase 1 audit & baseline
+│   ├── animation-repository-research.md # 5-repository post-production research report
+│   ├── scene-by-scene-enhancement.md   # Scene-by-scene post-production roadmap
+│   ├── design-system.md                # Radical Red tokens, Swiss grid, easing curves
+│   ├── mathematical-verification.md    # Rigorous proofs and arithmetic steps
+│   ├── credits-and-disclosure.md       # Audio, font, and tool disclosures
+│   └── storyboard.md                   # 6-scene master timeline
+├── tooling/
+│   └── animation-research/             # Cloned research repositories
+│       ├── huashu-art-motion/
+│       ├── lemo-opuscar/
+│       ├── OpenMontage/
+│       ├── hyperframes/
+│       └── react-three-fiber/
 ├── renders/
-│   ├── ProjectMatrix.mp4             # Complete 5-minute final film (1080p30)
-│   ├── Scene04_Prototype_Clip.mp4    # Visual prototype clip of Scene 04
-│   └── *.png                         # High-resolution test stills of every scene
+│   ├── project-matrix-original.mp4     # Preserved Phase 1 output
+│   ├── project-matrix-final.mp4        # Enhanced Phase 2 master film
+│   └── phase2_frame_*.png              # QA still frames (100, 1400, 2800, 4800, 7600, 8600)
 ├── src/
-│   ├── components/                   # Reusable matrix & typography components
-│   ├── mathematics/                  # Canonical matrices & verified math engine
-│   ├── scenes/                       # Scene 01 through Scene 06 implementations
-│   ├── styles/                       # Centralized color, grid, and typography tokens
-│   ├── audio/                        # Audio timeline synchronization config
-│   ├── ProjectMatrix.tsx             # Master 9000-frame film composition
-│   ├── Root.tsx                      # Remotion Root registrations
-│   └── index.ts                      # Remotion entry point
-└── tooling/
-    └── vendor/
-        ├── brag/                     # Cloned from latent-spaces/brag
-        └── remotion-skills/          # Cloned from remotion-dev/skills
+│   ├── components/                     # Reusable Neo-Brutalist & Swiss components
+│   ├── scenes/                         # Six scene compositions (01 Hook to 06 Conclusion)
+│   ├── mathematics/                    # Pure matrix calculations and types
+│   ├── styles/                         # Colors, grid, typography, tokens
+│   ├── ProjectMatrix.tsx               # Remotion Series composition (9000 frames)
+│   └── Root.tsx                        # Remotion Root registration
+└── package.json
 ```
 
 ---
 
-## 5. Quickstart & Rendering
+## 7. Build & Render Commands
 
-### Prerequisites
-- Node.js >= 18
-- npm >= 9
-- FFmpeg (for media handling)
-
-### Installation
 ```bash
-npm install
+# Typecheck source code
+npx tsc --noEmit
+
+# Render still QA frame
+npx remotion still src/index.ts ProjectMatrix renders/frame_100.png --frame=100 --gl=angle
+
+# Render full master video (5 minutes, 9000 frames)
+npx remotion render src/index.ts ProjectMatrix renders/project-matrix-final.mp4 --concurrency=6 --gl=angle
 ```
-
-### Preview in Remotion Studio
-```bash
-npm run dev
-```
-
-### Render Full Film (1920 × 1080 @ 30 FPS, 5 Minutes)
-```bash
-npm run render
-```
-
-### Render Scene 04 Visual Prototype
-```bash
-npm run render:proto
-```
-
----
-
-## 6. Verification & Quality Assurance
-
-- **Mathematical Consistency**: Rigorously verified via unit tests and SymPy/NumPy scripts.
-- **Rendering Performance**: Headless Chromium Angle renderer executing at 6x concurrency.
-- **Strict Color Tokens**: 100% compliant with Radical Red palette.

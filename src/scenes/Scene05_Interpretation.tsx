@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { useCurrentFrame, interpolate, spring, useVideoConfig, Sequence, Audio, staticFile } from 'remotion';
 import { COLORS } from '../styles/colors';
 import { TYPOGRAPHY } from '../styles/typography';
 import { GRID } from '../styles/grid';
@@ -8,6 +8,7 @@ import { HeaderBanner } from '../components/HeaderBanner';
 import { Matrix } from '../components/Matrix';
 import { GeometricTransformation3D } from '../components/GeometricTransformation3D';
 import { EditorialCallout } from '../components/EditorialCallout';
+import { CinematicWipe } from '../components/CinematicWipe';
 import { MATRIX_A, MATRIX_B } from '../mathematics/matrices';
 import { addMatrices, scalarMultiply, multiplyMatrices } from '../mathematics/operations';
 
@@ -16,9 +17,10 @@ export const Scene05_Interpretation: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // Timing: 1200 frames total (40 seconds)
-  // Phase 1 (frames 0 - 500): 3-Way Operations Comparison
-  // Phase 2 (frames 500 - 850): Geometric Transformation Visualizer (R3F/3D Isometric projection)
-  // Phase 3 (frames 850 - 1200): Non-Commutativity Proof AB != BA
+  // Phase 1 (frames 0 - 450): 3-Way Operations Comparison
+  // Phase 2 (frames 450 - 850): Geometric Transformation Visualizer (R3F/3D Isometric projection)
+  // Phase 3 (frames 850 - 1175): Non-Commutativity Proof AB != BA
+  // Phase 4 (frames 1175 - 1200): Exit Wipe
 
   const entrance = spring({ frame, fps, config: DESIGN_TOKENS.springs.snappy });
 
@@ -33,7 +35,7 @@ export const Scene05_Interpretation: React.FC = () => {
   const productAB = multiplyMatrices(MATRIX_A, MATRIX_B);
   const productBA = multiplyMatrices(MATRIX_B, MATRIX_A);
 
-  // Geometric 3D transformation progress (frames 450 - 850)
+  // Geometric 3D transformation progress (frames 480 - 750)
   const geomProgress = interpolate(frame, [480, 750], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -44,6 +46,12 @@ export const Scene05_Interpretation: React.FC = () => {
     frame: frame - 1000,
     fps,
     config: DESIGN_TOKENS.springs.punchy,
+  });
+
+  // Exit wipe transition at frame 1175-1200
+  const exitWipe = interpolate(frame, [1175, 1200], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
   });
 
   return (
@@ -60,6 +68,15 @@ export const Scene05_Interpretation: React.FC = () => {
         overflow: 'hidden',
       }}
     >
+      {/* Audio Cues */}
+      <Sequence from={0} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} /></Sequence>
+      <Sequence from={450} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={850} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={1000} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.9} /></Sequence>
+
+      {/* Exit Wipe */}
+      <CinematicWipe progress={exitWipe} type="dual-blade" />
+
       {/* Grid Pattern */}
       <div
         style={{
@@ -74,6 +91,10 @@ export const Scene05_Interpretation: React.FC = () => {
           pointerEvents: 'none',
         }}
       />
+
+      {/* Registration Marks */}
+      <div style={{ position: 'absolute', top: 20, left: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
+      <div style={{ position: 'absolute', top: 20, right: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
 
       {/* Header */}
       <div style={{ transform: `translateY(${(1 - entrance) * -30}px)`, opacity: entrance }}>
@@ -377,7 +398,7 @@ export const Scene05_Interpretation: React.FC = () => {
                 transform: `scale(${stampSpring}) rotate(-2deg)`,
               }}
             >
-              CRUCIAL PROPERTY: MATRIX MULTIPLICATION IS NOT COMMUTATIVE
+              CRUCIAL PROPERTY: MATRIX MULTIPLICATION IS NOT COMMUTATIVE (AB ≠ BA)
             </div>
           )}
         </div>

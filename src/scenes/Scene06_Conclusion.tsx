@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { useCurrentFrame, interpolate, spring, useVideoConfig, Sequence, Audio, staticFile } from 'remotion';
 import { COLORS } from '../styles/colors';
 import { TYPOGRAPHY } from '../styles/typography';
 import { GRID } from '../styles/grid';
@@ -11,20 +11,26 @@ export const Scene06_Conclusion: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // Timing: 750 frames (25 seconds)
-  // Part 1: Three Takeaway Cards (frames 0 - 360)
-  // Part 2: Hero Aphorism & Credits (frames 360 - 750)
+  // Part 1: Three Takeaway Cards (frames 0 - 450)
+  // Part 2: Hero Aphorism & Production Credits (frames 450 - 750)
+  // Final smooth fade (frames 720 - 750)
 
   const entrance = spring({ frame, fps, config: DESIGN_TOKENS.springs.snappy });
 
-  const card1 = spring({ frame: frame - 40, fps, config: DESIGN_TOKENS.springs.snappy });
-  const card2 = spring({ frame: frame - 100, fps, config: DESIGN_TOKENS.springs.snappy });
-  const card3 = spring({ frame: frame - 160, fps, config: DESIGN_TOKENS.springs.snappy });
+  const card1 = spring({ frame: frame - 30, fps, config: DESIGN_TOKENS.springs.snappy });
+  const card2 = spring({ frame: frame - 90, fps, config: DESIGN_TOKENS.springs.snappy });
+  const card3 = spring({ frame: frame - 150, fps, config: DESIGN_TOKENS.springs.snappy });
 
-  const isCredits = frame >= 480;
+  const isCredits = frame >= 450;
   const creditsEntrance = spring({
-    frame: frame - 480,
+    frame: frame - 450,
     fps,
     config: DESIGN_TOKENS.springs.snappy,
+  });
+
+  const finalFade = interpolate(frame, [720, 750], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
   });
 
   return (
@@ -39,8 +45,16 @@ export const Scene06_Conclusion: React.FC = () => {
         flexDirection: 'column',
         position: 'relative',
         overflow: 'hidden',
+        opacity: finalFade,
       }}
     >
+      {/* Audio Cues */}
+      <Sequence from={0} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} /></Sequence>
+      <Sequence from={30} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={90} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={150} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={450} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.9} /></Sequence>
+
       {/* Background Grid Pattern */}
       <div
         style={{
@@ -55,6 +69,10 @@ export const Scene06_Conclusion: React.FC = () => {
           pointerEvents: 'none',
         }}
       />
+
+      {/* Registration Marks */}
+      <div style={{ position: 'absolute', top: 20, left: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
+      <div style={{ position: 'absolute', top: 20, right: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
 
       {/* Header */}
       <div style={{ transform: `translateY(${(1 - entrance) * -30}px)`, opacity: entrance }}>
@@ -161,7 +179,7 @@ export const Scene06_Conclusion: React.FC = () => {
                   color: COLORS.INK_BLACK,
                 }}
               >
-                ADDITION AND SCALAR MULTIPLICATION OPERATE ENTRY BY ENTRY.
+                ADDITION & SCALING OPERATE COMPONENT-WISE.
               </span>
               <span
                 style={{
@@ -219,7 +237,7 @@ export const Scene06_Conclusion: React.FC = () => {
                   color: COLORS.STONE_GREY,
                 }}
               >
-                Requires inner dimensions to match. It represents transformation composition, where order matters.
+                Requires inner dimensions to match. It represents transformation composition, where order matters (AB ≠ BA).
               </span>
             </div>
           </div>
@@ -273,7 +291,7 @@ export const Scene06_Conclusion: React.FC = () => {
               MATRICES ARE MORE THAN ARRAYS OF NUMBERS.
               <br />
               <span style={{ color: COLORS.SIGNAL_RED }}>
-                THEY ARE STRUCTURES THAT ALLOW MATHEMATICAL OPERATIONS.
+                THEY ARE STRUCTURES THAT TRANSFORM MULTIDIMENSIONAL SPACE.
               </span>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { useCurrentFrame, interpolate, spring, useVideoConfig, Sequence, Audio, staticFile } from 'remotion';
 import { COLORS } from '../styles/colors';
 import { TYPOGRAPHY } from '../styles/typography';
 import { GRID } from '../styles/grid';
@@ -9,6 +9,7 @@ import { Matrix } from '../components/Matrix';
 import { DimensionLabel } from '../components/DimensionLabel';
 import { CalculationPanel } from '../components/CalculationPanel';
 import { EditorialCallout } from '../components/EditorialCallout';
+import { CinematicWipe } from '../components/CinematicWipe';
 import { MATRIX_A, MATRIX_B } from '../mathematics/matrices';
 import { getMultiplicationStepDetails } from '../mathematics/operations';
 
@@ -22,7 +23,8 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
   // Phase 2: Cell (1, 2) calculation (frames 950 - 1600)
   // Phase 3: Cell (2, 1) calculation (frames 1600 - 2250)
   // Phase 4: Cell (2, 2) calculation (frames 2250 - 2900)
-  // Phase 5: Assembly & Summary (frames 2900 - 3150)
+  // Phase 5: Assembly & Summary (frames 2900 - 3125)
+  // Phase 6: Exit Wipe (frames 3125 - 3150)
 
   // Spring entrances
   const entrance = spring({
@@ -117,6 +119,12 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
     cellHighlightsResult['1,1'] = 'signal_red';
   }
 
+  // Exit wipe transition at frame 3125-3150
+  const exitWipe = interpolate(frame, [3125, 3150], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
   return (
     <div
       style={{
@@ -131,7 +139,22 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      {/* Neo-Brutalist Grid Background Overlay */}
+      {/* Audio Cues */}
+      <Sequence from={0} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} /></Sequence>
+      <Sequence from={300} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={850} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
+      <Sequence from={950} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={1500} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
+      <Sequence from={1600} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={2150} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
+      <Sequence from={2250} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+      <Sequence from={2800} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.7} /></Sequence>
+      <Sequence from={2900} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.9} /></Sequence>
+
+      {/* Exit Wipe */}
+      <CinematicWipe progress={exitWipe} type="dual-blade" />
+
+      {/* Neo-Brutalist Grid Lines */}
       <div
         style={{
           position: 'absolute',
@@ -146,85 +169,89 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
         }}
       />
 
-      {/* Header Banner */}
+      {/* Registration Marks */}
+      <div style={{ position: 'absolute', top: 20, left: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
+      <div style={{ position: 'absolute', top: 20, right: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
+
+      {/* Header */}
       <div style={{ transform: `translateY(${(1 - entrance) * -30}px)`, opacity: entrance }}>
         <HeaderBanner
           sceneNumber="04"
-          category="THE MAIN EVENT"
+          category="THE CENTERPIECE OPERATION"
           title="MATRIX MULTIPLICATION"
-          subtitle="ROW-BY-COLUMN INNER PRODUCTS"
+          subtitle="THE ROW-BY-COLUMN INNER PRODUCT DANCE"
         />
       </div>
 
-      {/* Dimension Compatibility Sub-bar */}
+      {/* Dimension Compatibility Banner */}
       <div
         style={{
           display: 'flex',
-          justifyContent: 'space-between',
           alignItems: 'center',
-          marginBottom: 32,
-          opacity: interpolate(frame, [10, 40], [0, 1], {
-            extrapolateLeft: 'clamp',
-            extrapolateRight: 'clamp',
-          }),
+          justifyContent: 'space-between',
+          backgroundColor: COLORS.INK_BLACK,
+          color: COLORS.BONE_WHITE,
+          padding: '12px 24px',
+          marginBottom: 20,
+          boxShadow: `6px 6px 0px ${COLORS.SIGNAL_RED}`,
         }}
       >
-        <DimensionLabel
-          dimA={{ rows: 2, cols: 2 }}
-          dimB={{ rows: 2, cols: 2 }}
-          highlightInner={frame >= 60}
-        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          <span
+            style={{
+              fontFamily: TYPOGRAPHY.fontFamily.mono,
+              fontSize: TYPOGRAPHY.fontSize.micro,
+              letterSpacing: TYPOGRAPHY.letterSpacing.widest,
+              color: COLORS.SIGNAL_RED,
+              fontWeight: TYPOGRAPHY.fontWeight.bold,
+            }}
+          >
+            INNER DIMENSION LAW:
+          </span>
+          <DimensionLabel
+            dimA={{ rows: 2, cols: 2 }}
+            dimB={{ rows: 2, cols: 2 }}
+            highlightInner={frame >= 60}
+          />
+        </div>
 
-        <div
+        <span
           style={{
             fontFamily: TYPOGRAPHY.fontFamily.mono,
             fontSize: TYPOGRAPHY.fontSize.micro,
-            fontWeight: TYPOGRAPHY.fontWeight.bold,
-            color: COLORS.INK_BLACK,
-            backgroundColor: '#E5E2D9',
-            padding: '8px 16px',
-            border: `2px solid ${COLORS.INK_BLACK}`,
+            color: COLORS.BONE_WHITE,
           }}
         >
-          STEP {Math.max(1, Math.min(activeStepIndex + 1, 4))} OF 4 // CELL EVALUATION
-        </div>
+          {activeStepIndex >= 0 && activeStepIndex <= 3
+            ? `STEP ${activeStepIndex + 1} OF 4: COMPUTING ${activeLabel.toUpperCase()}`
+            : activeStepIndex === 4
+            ? 'ALL 4 ENTRIES COMPUTED SUCCESSFULLY'
+            : 'COLUMNS OF A MUST EQUAL ROWS OF B'}
+        </span>
       </div>
 
-      {/* Main Interactive Stage */}
+      {/* Main Interactive Stage: 3 Columns */}
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'flex-start',
           flex: 1,
-          gap: 40,
+          gap: 32,
         }}
       >
-        {/* Left Column: Matrices A and B Side by Side */}
+        {/* Left Column: Operand Matrices A and B */}
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: 28,
+            gap: 20,
             backgroundColor: COLORS.BONE_WHITE,
             border: `4px solid ${COLORS.INK_BLACK}`,
-            padding: '32px 36px',
+            padding: '24px 28px',
             boxShadow: `8px 8px 0px ${COLORS.INK_BLACK}`,
           }}
         >
-          <div
-            style={{
-              fontFamily: TYPOGRAPHY.fontFamily.mono,
-              fontSize: TYPOGRAPHY.fontSize.micro,
-              fontWeight: TYPOGRAPHY.fontWeight.bold,
-              letterSpacing: TYPOGRAPHY.letterSpacing.wide,
-              color: COLORS.STONE_GREY,
-              textTransform: 'uppercase',
-            }}
-          >
-            INPUT MATRICES (2 × 2)
-          </div>
-
           <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
             {/* Matrix A */}
             <Matrix
@@ -331,7 +358,7 @@ export const Scene04_MatrixMultiplication: React.FC = () => {
                   lineHeight: 1.4,
                 }}
               >
-                The resulting matrix AB is not just numbers—it is the composition of the two linear operations.
+                The resulting matrix AB = [[4, 4], [10, 8]] is not just numbers—it is the algebraic composition of the two linear operations.
               </p>
             </div>
           )}

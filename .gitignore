@@ -3,3 +3,4 @@ node_modules/
 *.log
 .remotion/
 tooling/research/
+tooling/animation-research/

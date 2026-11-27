@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { useCurrentFrame, interpolate, spring, useVideoConfig, Sequence, Audio, staticFile } from 'remotion';
 import { COLORS } from '../styles/colors';
 import { TYPOGRAPHY } from '../styles/typography';
 import { GRID } from '../styles/grid';
@@ -11,27 +11,30 @@ export const Scene01_Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Beat 1: Oversized numbers entering grid (frames 0 - 240)
-  // Beat 2: Clamping into matrix + Title reveal (frames 240 - 540)
-  // Beat 3: Question & Thesis (frames 540 - 900)
+  // 3-SECOND HOOK (Lemo-Opuscar): Immediate kinetic impact
+  // Beat 1: Oversized numbers entering grid (frames 0 - 220)
+  // Beat 2: Clamping into matrix + Title reveal (frames 220 - 540)
+  // Beat 3: Question & Thesis (frames 540 - 875)
+  // Beat 4: Razor-sharp exit wipe (frames 875 - 900)
 
   // Floating numbers animating into matrix positions
-  const num1Pos = spring({ frame: frame - 20, fps, config: DESIGN_TOKENS.springs.punchy });
-  const num2Pos = spring({ frame: frame - 40, fps, config: DESIGN_TOKENS.springs.punchy });
-  const num3Pos = spring({ frame: frame - 60, fps, config: DESIGN_TOKENS.springs.punchy });
-  const num4Pos = spring({ frame: frame - 80, fps, config: DESIGN_TOKENS.springs.punchy });
+  const num1Pos = spring({ frame: frame - 15, fps, config: DESIGN_TOKENS.springs.punchy });
+  const num2Pos = spring({ frame: frame - 35, fps, config: DESIGN_TOKENS.springs.punchy });
+  const num3Pos = spring({ frame: frame - 55, fps, config: DESIGN_TOKENS.springs.punchy });
+  const num4Pos = spring({ frame: frame - 75, fps, config: DESIGN_TOKENS.springs.punchy });
 
-  // Brackets clamp at frame 220
-  const bracketSpring = spring({ frame: frame - 220, fps, config: DESIGN_TOKENS.springs.snappy });
+  // Brackets clamp at frame 210
+  const bracketSpring = spring({ frame: frame - 210, fps, config: DESIGN_TOKENS.springs.snappy });
 
-  // Title typography reveal at frame 280
-  const titleOpacity = interpolate(frame, [270, 310], [0, 1], { extrapolateRight: 'clamp' });
-  const titleY = interpolate(frame, [270, 310], [40, 0], { extrapolateRight: 'clamp' });
+  // Title typography reveal at frame 250
+  const titleOpacity = interpolate(frame, [240, 280], [0, 1], { extrapolateRight: 'clamp' });
+  const titleY = interpolate(frame, [240, 280], [30, 0], { extrapolateRight: 'clamp' });
 
   // Question reveal at frame 500
   const questionOpacity = interpolate(frame, [500, 540], [0, 1], { extrapolateRight: 'clamp' });
+  const questionScale = spring({ frame: frame - 500, fps, config: DESIGN_TOKENS.springs.snappy });
 
-  // Exit wipe transition at frame 875-900
+  // Exit wipe transition at frame 875-900 (Dual-blade transition)
   const exitWipe = interpolate(frame, [875, 900], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -52,7 +55,20 @@ export const Scene01_Hook: React.FC = () => {
         boxSizing: 'border-box',
       }}
     >
-      <CinematicWipe progress={exitWipe} />
+      {/* Audio Foley Cues */}
+      <Sequence from={0} durationInFrames={30}>
+        <Audio src={staticFile('audio/whoosh.mp3')} volume={0.6} />
+      </Sequence>
+      <Sequence from={210} durationInFrames={30}>
+        <Audio src={staticFile('audio/snap.mp3')} volume={0.8} />
+      </Sequence>
+      <Sequence from={500} durationInFrames={30}>
+        <Audio src={staticFile('audio/stamp.mp3')} volume={0.7} />
+      </Sequence>
+
+      {/* Exit Wipe */}
+      <CinematicWipe progress={exitWipe} type="dual-blade" />
+
       {/* 12-Column Swiss Grid Background */}
       <div
         style={{
@@ -66,6 +82,12 @@ export const Scene01_Hook: React.FC = () => {
           pointerEvents: 'none',
         }}
       />
+
+      {/* Registration Marks (Vox / Neo-Brutalism) */}
+      <div style={{ position: 'absolute', top: 20, left: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
+      <div style={{ position: 'absolute', top: 20, right: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
+      <div style={{ position: 'absolute', bottom: 20, left: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
+      <div style={{ position: 'absolute', bottom: 20, right: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
 
       {/* Top Editorial Bar */}
       <div
@@ -139,81 +161,83 @@ export const Scene01_Hook: React.FC = () => {
           <div
             style={{
               display: 'inline-block',
+              backgroundColor: COLORS.INK_BLACK,
+              color: COLORS.BONE_WHITE,
               fontFamily: TYPOGRAPHY.fontFamily.mono,
               fontSize: TYPOGRAPHY.fontSize.micro,
               fontWeight: TYPOGRAPHY.fontWeight.bold,
-              color: COLORS.SIGNAL_RED,
               letterSpacing: TYPOGRAPHY.letterSpacing.widest,
-              marginBottom: 12,
-              textTransform: 'uppercase',
-            }}
-          >
-            A FILM ON THE FOUNDATIONS OF LINEAR ALGEBRA
-          </div>
-
-          <h1
-            style={{
-              margin: '0 0 16px 0',
-              fontFamily: TYPOGRAPHY.fontFamily.display,
-              fontSize: TYPOGRAPHY.fontSize.hero,
-              fontWeight: TYPOGRAPHY.fontWeight.black,
-              color: COLORS.INK_BLACK,
-              lineHeight: 0.9,
-              letterSpacing: TYPOGRAPHY.letterSpacing.tight,
-            }}
-          >
-            MATRIX.
-          </h1>
-
-          <div
-            style={{
-              fontFamily: TYPOGRAPHY.fontFamily.display,
-              fontSize: TYPOGRAPHY.fontSize.headingM,
-              fontWeight: TYPOGRAPHY.fontWeight.bold,
-              color: COLORS.SIGNAL_RED,
-              letterSpacing: TYPOGRAPHY.letterSpacing.condensed,
-              marginBottom: 32,
+              padding: '6px 14px',
+              width: 'fit-content',
+              marginBottom: 16,
             }}
           >
             THE ART OF MATHEMATICAL STRUCTURE
           </div>
 
-          {/* Guiding Question Callout */}
+          <h1
+            style={{
+              fontFamily: TYPOGRAPHY.fontFamily.display,
+              fontSize: 120,
+              fontWeight: TYPOGRAPHY.fontWeight.black,
+              letterSpacing: TYPOGRAPHY.letterSpacing.tight,
+              color: COLORS.INK_BLACK,
+              margin: 0,
+              lineHeight: 0.9,
+            }}
+          >
+            MATRIX<span style={{ color: COLORS.SIGNAL_RED }}>.</span>
+          </h1>
+
+          <div
+            style={{
+              width: 140,
+              height: 8,
+              backgroundColor: COLORS.SIGNAL_RED,
+              margin: '20px 0 24px 0',
+            }}
+          />
+
+          {/* Central Provocative Question */}
           <div
             style={{
               opacity: questionOpacity,
-              backgroundColor: COLORS.INK_BLACK,
-              color: COLORS.BONE_WHITE,
-              padding: '24px 32px',
-              borderLeft: `8px solid ${COLORS.SIGNAL_RED}`,
-              boxShadow: `8px 8px 0px ${COLORS.STONE_GREY}`,
+              transform: `scale(${interpolate(questionScale, [0, 1], [0.92, 1])})`,
+              backgroundColor: COLORS.BONE_WHITE,
+              border: `4px solid ${COLORS.INK_BLACK}`,
+              padding: '18px 24px',
+              boxShadow: `8px 8px 0px ${COLORS.SIGNAL_RED}`,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
             }}
           >
-            <div
+            <span
               style={{
                 fontFamily: TYPOGRAPHY.fontFamily.mono,
                 fontSize: TYPOGRAPHY.fontSize.micro,
-                color: COLORS.STONE_GREY,
+                color: COLORS.SIGNAL_RED,
                 fontWeight: TYPOGRAPHY.fontWeight.bold,
-                marginBottom: 8,
+                letterSpacing: TYPOGRAPHY.letterSpacing.wide,
               }}
             >
-              CENTRAL INVESTIGATION
-            </div>
+              CENTRAL HYPOTHESIS
+            </span>
             <div
               style={{
                 fontFamily: TYPOGRAPHY.fontFamily.display,
+                color: COLORS.INK_BLACK,
                 fontSize: TYPOGRAPHY.fontSize.headingM,
                 fontWeight: TYPOGRAPHY.fontWeight.extraBold,
                 lineHeight: 1.2,
               }}
             >
-              WHAT HAPPENS WHEN NUMBERS START WORKING TOGETHER?
+              HOW DOES MATHEMATICS ORGANIZE MULTIDIMENSIONAL SPACE?
             </div>
           </div>
         </div>
 
-        {/* Right Side: Assembling 2x2 Matrix */}
+        {/* Right Side: Assembling 2x2 Canonical Matrix A */}
         <div
           style={{
             display: 'flex',

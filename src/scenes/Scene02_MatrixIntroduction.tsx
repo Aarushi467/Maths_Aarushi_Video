@@ -1,11 +1,12 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { useCurrentFrame, interpolate, spring, useVideoConfig, Sequence, Audio, staticFile } from 'remotion';
 import { COLORS } from '../styles/colors';
 import { TYPOGRAPHY } from '../styles/typography';
 import { GRID } from '../styles/grid';
 import { DESIGN_TOKENS } from '../styles/designTokens';
 import { HeaderBanner } from '../components/HeaderBanner';
 import { Matrix } from '../components/Matrix';
+import { CinematicWipe } from '../components/CinematicWipe';
 import { MATRIX_A, MATRIX_B } from '../mathematics/matrices';
 
 export const Scene02_MatrixIntroduction: React.FC = () => {
@@ -15,7 +16,8 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
   // Timing breakdown (1200 frames = 40 seconds)
   // Phase 1: Definition & Matrix A appearance (frames 0 - 350)
   // Phase 2: Rows and Columns demonstration (frames 350 - 750)
-  // Phase 3: Notation a_ij & Matrix B introduction (frames 750 - 1200)
+  // Phase 3: Notation a_ij & Matrix B introduction (frames 750 - 1175)
+  // Phase 4: Exit transition (frames 1175 - 1200)
 
   const entrance = spring({ frame, fps, config: DESIGN_TOKENS.springs.snappy });
 
@@ -33,7 +35,7 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
   if (frame >= 750 && frame < 820) activeEntryKey = '0,0'; // a11 = 1
   else if (frame >= 820 && frame < 890) activeEntryKey = '0,1'; // a12 = 2
   else if (frame >= 890 && frame < 960) activeEntryKey = '1,0'; // a21 = 3
-  else if (frame >= 960 && frame < 1050) activeEntryKey = '1,1'; // a22 = 4
+  else if (frame >= 960 && frame < 1020) activeEntryKey = '1,1'; // a22 = 4
 
   const cellHighlightsA: Record<string, 'signal_red' | 'ink_black' | 'stone_grey'> = {};
   if (activeEntryKey) {
@@ -45,6 +47,12 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
     frame: frame - 1020,
     fps,
     config: DESIGN_TOKENS.springs.snappy,
+  });
+
+  // Exit wipe transition at frame 1175-1200
+  const exitWipe = interpolate(frame, [1175, 1200], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
   });
 
   return (
@@ -61,6 +69,26 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
         overflow: 'hidden',
       }}
     >
+      {/* Audio Cues */}
+      <Sequence from={0} durationInFrames={30}>
+        <Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} />
+      </Sequence>
+      <Sequence from={350} durationInFrames={30}>
+        <Audio src={staticFile('audio/snap.mp3')} volume={0.7} />
+      </Sequence>
+      <Sequence from={550} durationInFrames={30}>
+        <Audio src={staticFile('audio/snap.mp3')} volume={0.7} />
+      </Sequence>
+      <Sequence from={750} durationInFrames={30}>
+        <Audio src={staticFile('audio/snap.mp3')} volume={0.6} />
+      </Sequence>
+      <Sequence from={1020} durationInFrames={30}>
+        <Audio src={staticFile('audio/stamp.mp3')} volume={0.8} />
+      </Sequence>
+
+      {/* Exit Wipe */}
+      <CinematicWipe progress={exitWipe} type="dual-blade" />
+
       {/* Background Grid Pattern */}
       <div
         style={{
@@ -75,6 +103,10 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
           pointerEvents: 'none',
         }}
       />
+
+      {/* Registration Marks */}
+      <div style={{ position: 'absolute', top: 20, left: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
+      <div style={{ position: 'absolute', top: 20, right: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
 
       {/* Header */}
       <div style={{ transform: `translateY(${(1 - entrance) * -30}px)`, opacity: entrance }}>
@@ -124,7 +156,7 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
                 marginBottom: 10,
               }}
             >
-              FORMAL DEFINITION
+              FORMAL DEFINITION // M3-AXIOM
             </div>
             <div
               style={{
@@ -136,19 +168,18 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
                 marginBottom: 16,
               }}
             >
-              A RECTANGULAR ARRANGEMENT OF NUMBERS INTO ROWS AND COLUMNS.
+              A RECTANGULAR ARRAY OF NUMBERS ARRANGED IN ROWS AND COLUMNS.
             </div>
-            <p
+            <div
               style={{
-                margin: 0,
                 fontFamily: TYPOGRAPHY.fontFamily.body,
                 fontSize: TYPOGRAPHY.fontSize.body,
                 color: COLORS.INK_BLACK,
-                lineHeight: 1.4,
+                lineHeight: 1.5,
               }}
             >
-              Matrices encapsulate collections of numbers into a single structured mathematical entity that can transform space and represent linear relationships.
-            </p>
+              Each number is an <strong>entry</strong> or <strong>element</strong>. Its position is designated by coordinates <code style={{ backgroundColor: COLORS.INK_BLACK, color: COLORS.BONE_WHITE, padding: '2px 8px' }}>a_ij</code>, where <strong style={{ color: COLORS.SIGNAL_RED }}>i</strong> represents the row index and <strong>j</strong> represents the column index.
+            </div>
           </div>
 
           {/* Dynamic Explanatory Callout */}
@@ -158,6 +189,7 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
               color: COLORS.BONE_WHITE,
               padding: '24px 32px',
               borderLeft: `8px solid ${COLORS.SIGNAL_RED}`,
+              boxShadow: `6px 6px 0px ${COLORS.SIGNAL_RED}`,
             }}
           >
             <div
@@ -168,7 +200,7 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
                 marginBottom: 8,
               }}
             >
-              {showRows ? 'DIRECTION: HORIZONTAL' : showCols ? 'DIRECTION: VERTICAL' : isNotationPhase ? 'COORDINATES: (ROW, COL)' : 'DIMENSIONS: m × n'}
+              {showRows ? 'SCANNING: HORIZONTAL ROWS' : showCols ? 'SCANNING: VERTICAL COLUMNS' : isNotationPhase ? 'INDEX NOTATION: (i, j)' : 'DIMENSION RULE: m × n'}
             </div>
             <div
               style={{
@@ -178,10 +210,10 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
                 lineHeight: 1.3,
               }}
             >
-              {showRows && `Row ${highlightedRow! + 1} extends horizontally across all columns.`}
-              {showCols && `Column ${highlightedCol! + 1} runs vertically across all rows.`}
-              {isNotationPhase && activeEntryKey && `Entry a_${parseInt(activeEntryKey[0]) + 1}${parseInt(activeEntryKey[2]) + 1} represents Row ${parseInt(activeEntryKey[0]) + 1}, Column ${parseInt(activeEntryKey[2]) + 1}.`}
-              {!showRows && !showCols && !isNotationPhase && 'The dimension m × n states: m rows by n columns. First rows, then columns.'}
+              {showRows && `Row ${highlightedRow! + 1} extends horizontally: [${MATRIX_A[highlightedRow!].join(', ')}].`}
+              {showCols && `Column ${highlightedCol! + 1} runs vertically: [${MATRIX_A[0][highlightedCol!]}, ${MATRIX_A[1][highlightedCol!]}].`}
+              {isNotationPhase && activeEntryKey && `Entry a_${parseInt(activeEntryKey[0]) + 1}${parseInt(activeEntryKey[2]) + 1} sits at Row ${parseInt(activeEntryKey[0]) + 1}, Column ${parseInt(activeEntryKey[2]) + 1}.`}
+              {!showRows && !showCols && !isNotationPhase && 'Dimensions m × n state: m rows by n columns. First rows, then columns.'}
             </div>
           </div>
 
@@ -190,11 +222,12 @@ export const Scene02_MatrixIntroduction: React.FC = () => {
             <div
               style={{
                 padding: '12px 18px',
-                border: `2px solid ${COLORS.INK_BLACK}`,
+                border: `3px solid ${COLORS.INK_BLACK}`,
                 fontFamily: TYPOGRAPHY.fontFamily.mono,
                 fontSize: TYPOGRAPHY.fontSize.micro,
                 fontWeight: TYPOGRAPHY.fontWeight.bold,
                 backgroundColor: COLORS.BONE_WHITE,
+                boxShadow: `4px 4px 0px ${COLORS.INK_BLACK}`,
               }}
             >
               SQUARE: 2 × 2

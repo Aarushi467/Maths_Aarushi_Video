@@ -1,6 +1,6 @@
 # Radical Red Design System
-**Project Matrix: Neo-Brutalist × Swiss International Typographic Design**
-*Creative Direction & Visual Token Specifications*
+**Project Matrix: Neo-Brutalist × Swiss International Typographic Design**  
+*Creative Direction & Visual Token Specifications (Phase 2 Enhanced)*
 
 ---
 
@@ -11,7 +11,12 @@ The visual language of **PROJECT MATRIX** rejects the clichés of contemporary d
 Instead, it draws inspiration from:
 - **Swiss International Typographic Style (Josef Müller-Brockmann, Wim Crouwel)**: Uncompromising grid systems, flush-left alignment, structured whitespace, asymmetrical weight distribution, and rigorous mathematical clarity.
 - **Neo-Brutalism**: High-contrast geometric shapes, bold structural borders (3px–6px solid black), raw functional typography, visible architectural scaffolding, and unapologetic physical presence.
-- **Experimental Editorial Motion Graphics**: Hard graphic cuts, oversized kinetic numbering, sliding modular panels, precision cell animations, and electric signal-red interventions that demand attention.
+- **Experimental Editorial Motion Graphics & Animation Grammars (Phase 2 Research Integration)**:
+  - **3Blue1Brown Math Grammar (`huashu-art-motion/t1_3b1b`)**: Invariant concept-to-color semantic binding, smooth quintic transformation easing, and zero drift during cognitive pauses ("Wait时静止").
+  - **Vox Editorial Collage (`huashu-art-motion/y2_vox`)**: Tactile paper cards, high-contrast ink stamps, technical measurement brackets, and registration crosshairs (`+`).
+  - **Lemo-Opuscar Directing Grammar (`lemo-opuscar`)**: The 3-second hook rule, single-turn narrative arc, climactic "Native Move" (3D basis vector morphing and non-commutativity collision), and -14 LUFS audio mastering.
+  - **HyperFrames Transition System (`hyperframes`)**: Deterministic dual-blade and split-shutter wipes.
+  - **React-Three-Fiber / Three.js Math Space**: Angled 2.5D isometric coordinate transformations mapping unit basis vectors $\hat{i}$ and $\hat{j}$.
 
 ---
 
@@ -56,36 +61,32 @@ The canvas is governed by an exact mathematical grid:
 - **Vertical Screen Margins**: $64\text{px}$ (top & bottom).
 - **Active Grid Width**: $1920 - (2 \times 96) = 1728\text{px}$.
 - **Active Grid Height**: $1080 - (2 \times 64) = 952\text{px}$.
-- **Columns**: 12 equal columns.
-- **Column Width**: $114\text{px}$.
-- **Gutter Width**: $32\text{px}$ ($12 \times 114 + 11 \times 32 = 1368 + 352 = 1720\text{px} \approx 1728\text{px}$).
+- **Columns**: 12 equal columns ($114\text{px}$ width with $32\text{px}$ gutters).
+- **Brutalist Borders**: $4\text{px}$ solid Ink Black outlines with $8\text{px} \times 8\text{px}$ solid drop shadows.
 
 ---
 
-## 5. Geometric Framing & Neo-Brutalist Component Rules
+## 5. Animation Physics & Mathematical Easing Curves
 
-1. **Brutal Borders**:
-   - Primary Cards: `4px solid #151515`.
-   - Structural Matrix Enclosures: `4px solid #151515` with crisp `12px` bracket wings.
-   - Active Highlighting: `3px solid #D92332` with `#D92332` background tint (or solid red fill with `#F4F0E8` text).
-2. **Matrix Brackets**:
-   - Custom SVG rectangular bracket ends ($[$ and $]$) with geometric square corners (`strokeWidth: 5px`, `stroke: #151515`).
-   - Signal Red brackets trigger when the entire matrix is evaluated or activated.
-3. **Badges & Tags**:
-   - Rectangular, zero border-radius, `2px solid #151515`.
-   - Monospaced, uppercase, bold tracking.
+1. **Quintic Smootherstep Function ($S_2$)**:
+   $$S_2(t) = 6t^5 - 15t^4 + 10t^3, \quad t \in [0, 1]$$
+   - First and second derivatives are zero at endpoints ($S_2'(0) = S_2'(1) = 0$, $S_2''(0) = S_2''(1) = 0$).
+   - Applied to basis vector morphing and smooth spatial shears.
+2. **Remotion Spring Physics**:
+   - `snappy`: `{ damping: 15, mass: 0.6, stiffness: 180 }` (cards, brackets).
+   - `punchy`: `{ damping: 12, mass: 0.4, stiffness: 220 }` (floating numbers, stamps).
+   - `gentle`: `{ damping: 20, mass: 1.0, stiffness: 120 }` (camera tracking).
+3. **Dual-Blade Cinematic Wipe Transition**:
+   - Skewed angular polygon blade ($-16^\circ$ slant) in Signal Red sweeping across canvas, trailing an Ink Black opaque curtain.
+   - 25-frame duration separating major architectural sections.
 
 ---
 
-## 6. Motion Standards & Easing Physics
+## 6. Sound Architecture & Foley Synchronization
 
-In keeping with editorial neo-brutalism, transitions are crisp and assertive:
-- **Primary Snappy Spring**:
-  `spring({ frame, fps, config: { damping: 15, mass: 0.6, stiffness: 180 } })`
-- **Editorial Bezier Curves**:
-  - Punch In: `Easing.bezier(0.16, 1, 0.3, 1)` (snappy ease-out, no overshoot)
-  - Graphic Cut / Wipe: `Easing.bezier(0.7, 0, 0.84, 0)` (hard acceleration)
-- **Cell Reveal Timing**:
-  - Entry reveal: 8 frames ($0.26\text{s}$)
-  - Calculation expansion: 12 frames ($0.4\text{s}$)
-  - Hold duration: Minimum 45 frames ($1.5\text{s}$) per mathematical deduction.
+- **Mastering Target**: -14 LUFS integrated loudness with -1.0 dBFS true peak.
+- **Ambient Bed**: Subtle low-frequency electronic drone (`ambient_grid.mp3`) at 10% volume.
+- **Procedural Foley Events**:
+  - `whoosh.mp3`: Scene openings, dynamic wipes, major section changes.
+  - `snap.mp3`: Matrix bracket locks, row/column scanning changes, addition pairings.
+  - `stamp.mp3`: Computation completion stamps, dimension validation seals, non-commutativity warning.

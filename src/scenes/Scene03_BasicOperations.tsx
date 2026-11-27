@@ -1,13 +1,13 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { useCurrentFrame, interpolate, spring, useVideoConfig, Sequence, Audio, staticFile } from 'remotion';
 import { COLORS } from '../styles/colors';
 import { TYPOGRAPHY } from '../styles/typography';
 import { GRID } from '../styles/grid';
 import { DESIGN_TOKENS } from '../styles/designTokens';
 import { HeaderBanner } from '../components/HeaderBanner';
 import { Matrix } from '../components/Matrix';
+import { CinematicWipe } from '../components/CinematicWipe';
 import { MATRIX_A, MATRIX_B } from '../mathematics/matrices';
-import { addMatrices, scalarMultiply } from '../mathematics/operations';
 
 export const Scene03_BasicOperations: React.FC = () => {
   const frame = useCurrentFrame();
@@ -21,7 +21,8 @@ export const Scene03_BasicOperations: React.FC = () => {
   // Section 2: Scalar Multiplication 2A (frames 900 - 1800)
   //   - Intro scalar 2: frames 900 - 1100
   //   - Multiplying each cell: frames 1100 - 1600
-  //   - Result hold: frames 1600 - 1800
+  //   - Result hold: frames 1600 - 1775
+  //   - Exit wipe: frames 1775 - 1800
 
   const isAddition = frame < 900;
   const sectionFrame = isAddition ? frame : frame - 900;
@@ -30,11 +31,21 @@ export const Scene03_BasicOperations: React.FC = () => {
 
   // Addition state
   let activeAddCell: string | null = null;
+  let activeAddFormula = '';
   if (isAddition) {
-    if (sectionFrame >= 250 && sectionFrame < 380) activeAddCell = '0,0'; // 1 + 2 = 3
-    else if (sectionFrame >= 380 && sectionFrame < 510) activeAddCell = '0,1'; // 2 + 0 = 2
-    else if (sectionFrame >= 510 && sectionFrame < 640) activeAddCell = '1,0'; // 3 + 1 = 4
-    else if (sectionFrame >= 640 && sectionFrame < 770) activeAddCell = '1,1'; // 4 + 2 = 6
+    if (sectionFrame >= 250 && sectionFrame < 380) {
+      activeAddCell = '0,0';
+      activeAddFormula = '1 + 2 = 3';
+    } else if (sectionFrame >= 380 && sectionFrame < 510) {
+      activeAddCell = '0,1';
+      activeAddFormula = '2 + 0 = 2';
+    } else if (sectionFrame >= 510 && sectionFrame < 640) {
+      activeAddCell = '1,0';
+      activeAddFormula = '3 + 1 = 4';
+    } else if (sectionFrame >= 640 && sectionFrame < 770) {
+      activeAddCell = '1,1';
+      activeAddFormula = '4 + 2 = 6';
+    }
   }
 
   const additionOutput: (number | string)[][] = [
@@ -50,11 +61,21 @@ export const Scene03_BasicOperations: React.FC = () => {
 
   // Scalar state
   let activeScalarCell: string | null = null;
+  let activeScalarFormula = '';
   if (!isAddition) {
-    if (sectionFrame >= 200 && sectionFrame < 320) activeScalarCell = '0,0'; // 2 * 1 = 2
-    else if (sectionFrame >= 320 && sectionFrame < 440) activeScalarCell = '0,1'; // 2 * 2 = 4
-    else if (sectionFrame >= 440 && sectionFrame < 560) activeScalarCell = '1,0'; // 2 * 3 = 6
-    else if (sectionFrame >= 560 && sectionFrame < 680) activeScalarCell = '1,1'; // 2 * 4 = 8
+    if (sectionFrame >= 200 && sectionFrame < 320) {
+      activeScalarCell = '0,0';
+      activeScalarFormula = '2 × 1 = 2';
+    } else if (sectionFrame >= 320 && sectionFrame < 440) {
+      activeScalarCell = '0,1';
+      activeScalarFormula = '2 × 2 = 4';
+    } else if (sectionFrame >= 440 && sectionFrame < 560) {
+      activeScalarCell = '1,0';
+      activeScalarFormula = '2 × 3 = 6';
+    } else if (sectionFrame >= 560 && sectionFrame < 680) {
+      activeScalarCell = '1,1';
+      activeScalarFormula = '2 × 4 = 8';
+    }
   }
 
   const scalarOutput: (number | string)[][] = [
@@ -81,6 +102,12 @@ export const Scene03_BasicOperations: React.FC = () => {
     highlightsOut[activeScalarCell] = 'signal_red';
   }
 
+  // Exit wipe transition at frame 1775-1800
+  const exitWipe = interpolate(frame, [1775, 1800], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
   return (
     <div
       style={{
@@ -95,6 +122,32 @@ export const Scene03_BasicOperations: React.FC = () => {
         overflow: 'hidden',
       }}
     >
+      {/* Audio Cues */}
+      <Sequence from={0} durationInFrames={30}>
+        <Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} />
+      </Sequence>
+      {isAddition && (
+        <>
+          <Sequence from={250} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={380} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={510} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={640} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+        </>
+      )}
+      {!isAddition && (
+        <>
+          <Sequence from={900} durationInFrames={30}><Audio src={staticFile('audio/whoosh.mp3')} volume={0.5} /></Sequence>
+          <Sequence from={1100} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={1220} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={1340} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={1460} durationInFrames={30}><Audio src={staticFile('audio/snap.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={1600} durationInFrames={30}><Audio src={staticFile('audio/stamp.mp3')} volume={0.8} /></Sequence>
+        </>
+      )}
+
+      {/* Exit Wipe */}
+      <CinematicWipe progress={exitWipe} type="dual-blade" />
+
       {/* Grid Pattern */}
       <div
         style={{
@@ -109,6 +162,10 @@ export const Scene03_BasicOperations: React.FC = () => {
           pointerEvents: 'none',
         }}
       />
+
+      {/* Registration Marks */}
+      <div style={{ position: 'absolute', top: 20, left: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
+      <div style={{ position: 'absolute', top: 20, right: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
 
       {/* Header */}
       <div style={{ transform: `translateY(${(1 - entrance) * -30}px)`, opacity: entrance }}>
@@ -128,17 +185,17 @@ export const Scene03_BasicOperations: React.FC = () => {
           alignItems: 'center',
           backgroundColor: isAddition ? COLORS.INK_BLACK : COLORS.SIGNAL_RED,
           color: COLORS.BONE_WHITE,
-          padding: '16px 28px',
-          marginBottom: 36,
-          border: `3px solid ${COLORS.INK_BLACK}`,
+          padding: '14px 24px',
+          marginBottom: 20,
+          boxShadow: `6px 6px 0px ${COLORS.INK_BLACK}`,
         }}
       >
         <span
           style={{
             fontFamily: TYPOGRAPHY.fontFamily.mono,
             fontSize: TYPOGRAPHY.fontSize.micro,
+            letterSpacing: TYPOGRAPHY.letterSpacing.wide,
             fontWeight: TYPOGRAPHY.fontWeight.bold,
-            letterSpacing: TYPOGRAPHY.letterSpacing.widest,
           }}
         >
           {isAddition ? 'CONDITION: DIMENSIONS MUST BE IDENTICAL' : 'RULE: SCALAR MULTIPLIES EVERY SINGLE ENTRY'}
@@ -151,9 +208,29 @@ export const Scene03_BasicOperations: React.FC = () => {
             fontWeight: TYPOGRAPHY.fontWeight.bold,
           }}
         >
-          {isAddition ? 'dim(A) = 2×2, dim(B) = 2×2 → MATCH' : 'c = 2 → (2A)_ij = 2 × a_ij'}
+          {isAddition ? 'dim(A) = 2×2, dim(B) = 2×2 → VALID MATCH' : 'c = 2 → (2A)_ij = 2 × a_ij'}
         </span>
       </div>
+
+      {/* Active Arithmetic Formula Callout */}
+      {(activeAddFormula || activeScalarFormula) && (
+        <div
+          style={{
+            alignSelf: 'center',
+            backgroundColor: COLORS.BONE_WHITE,
+            border: `3px solid ${COLORS.SIGNAL_RED}`,
+            boxShadow: `4px 4px 0px ${COLORS.SIGNAL_RED}`,
+            padding: '8px 24px',
+            marginBottom: 12,
+            fontFamily: TYPOGRAPHY.fontFamily.mono,
+            fontSize: TYPOGRAPHY.fontSize.subheading,
+            fontWeight: TYPOGRAPHY.fontWeight.black,
+            color: COLORS.SIGNAL_RED,
+          }}
+        >
+          ACTIVE CALCULATION: {activeAddFormula || activeScalarFormula}
+        </div>
+      )}
 
       {/* Stage Layout */}
       {isAddition ? (
