@@ -6,6 +6,7 @@ import { GRID } from '../styles/grid';
 import { DESIGN_TOKENS } from '../styles/designTokens';
 import { MatrixBracket } from '../components/MatrixBracket';
 import { CinematicWipe } from '../components/CinematicWipe';
+import { LivingGeometry } from '../components/background/LivingGeometry';
 
 export const Scene01_Hook: React.FC = () => {
   const frame = useCurrentFrame();
@@ -69,19 +70,8 @@ export const Scene01_Hook: React.FC = () => {
       {/* Exit Wipe */}
       <CinematicWipe progress={exitWipe} type="dual-blade" />
 
-      {/* 12-Column Swiss Grid Background */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundImage: `linear-gradient(to right, rgba(165, 164, 156, 0.15) 1px, transparent 1px)`,
-          backgroundSize: '144px 100%',
-          pointerEvents: 'none',
-        }}
-      />
+      {/* Living Geometry Background Motion System */}
+      <LivingGeometry sceneId="scene01" />
 
       {/* Registration Marks (Vox / Neo-Brutalism) */}
       <div style={{ position: 'absolute', top: 20, left: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>

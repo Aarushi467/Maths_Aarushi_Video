@@ -9,6 +9,7 @@ import { Matrix } from '../components/Matrix';
 import { GeometricTransformation3D } from '../components/GeometricTransformation3D';
 import { EditorialCallout } from '../components/EditorialCallout';
 import { CinematicWipe } from '../components/CinematicWipe';
+import { LivingGeometry } from '../components/background/LivingGeometry';
 import { MATRIX_A, MATRIX_B } from '../mathematics/matrices';
 import { addMatrices, scalarMultiply, multiplyMatrices } from '../mathematics/operations';
 
@@ -77,20 +78,8 @@ export const Scene05_Interpretation: React.FC = () => {
       {/* Exit Wipe */}
       <CinematicWipe progress={exitWipe} type="dual-blade" />
 
-      {/* Grid Pattern */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundImage: `linear-gradient(to right, rgba(165, 164, 156, 0.12) 1px, transparent 1px),
-                            linear-gradient(to bottom, rgba(165, 164, 156, 0.12) 1px, transparent 1px)`,
-          backgroundSize: '96px 96px',
-          pointerEvents: 'none',
-        }}
-      />
+      {/* Living Geometry Background Motion System */}
+      <LivingGeometry sceneId="scene05" />
 
       {/* Registration Marks */}
       <div style={{ position: 'absolute', top: 20, left: 24, fontFamily: TYPOGRAPHY.fontFamily.mono, fontSize: 16, color: COLORS.STONE_GREY }}>+</div>
